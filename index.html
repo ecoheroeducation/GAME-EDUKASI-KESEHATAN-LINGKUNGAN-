@@ -1,0 +1,1508 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eco Hero — Game Kesehatan Lingkungan</title>
+<style>
+:root{
+  --g-dk:#1B5E20;--g-md:#2E7D32;--g-mn:#43A047;--g-lt:#A5D6A7;--g-pl:#E8F5E9;
+  --blue:#1565C0;--amber:#F57F17;--coral:#BF360C;--red:#C62828;
+  --w:#fff;--gr9:#1C1C1E;--gr7:#3A3A3C;--gr4:#8E8E93;--gr1:#F2F2F7;
+  --rsm:8px;--rmd:12px;--rlg:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--g-pl);color:var(--gr9);min-height:100vh}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-bottom:1px solid rgba(67,160,71,.15);display:flex;align-items:center;justify-content:space-between;padding:0 2rem;height:62px}
+.nav-logo{font-weight:800;font-size:1.15rem;color:var(--g-md);display:flex;align-items:center;gap:8px;text-decoration:none}
+.nav-links{display:flex;gap:1.5rem}
+.nav-links a{text-decoration:none;color:var(--gr7);font-size:.9rem;transition:color .2s}
+.nav-links a:hover{color:var(--g-mn)}
+.nav-right{display:flex;gap:10px;align-items:center}
+.nav-cta{background:var(--g-mn);color:#fff;border:none;border-radius:20px;padding:8px 20px;font-size:.88rem;font-weight:700;cursor:pointer;transition:background .2s}
+.nav-cta:hover{background:var(--g-md)}
+.nav-admin{background:none;border:1.5px solid #ccc;border-radius:20px;padding:7px 16px;font-size:.82rem;color:var(--gr4);cursor:pointer;transition:all .2s}
+.nav-admin:hover{border-color:var(--amber);color:var(--amber)}
+
+/* ── HERO ── */
+.hero{padding:105px 2rem 64px;text-align:center;background:linear-gradient(160deg,#E8F5E9 0%,#C8E6C9 100%);position:relative;overflow:hidden}
+.hero-leaf{position:absolute;opacity:.07;font-size:8rem;user-select:none}
+.hero-leaf.l1{top:8%;left:2%}.hero-leaf.l2{bottom:4%;right:3%;font-size:6rem}
+.eyebrow{font-size:.75rem;font-weight:700;letter-spacing:.13em;color:var(--g-mn);text-transform:uppercase;margin-bottom:12px}
+.hero h1{font-size:clamp(2rem,5vw,3.5rem);font-weight:900;color:var(--g-dk);line-height:1.13;margin-bottom:16px}
+.hero h1 em{font-style:normal;color:var(--g-mn)}
+.hero p{font-size:1.05rem;color:var(--gr7);max-width:520px;margin:0 auto 32px;line-height:1.72}
+.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn-p{background:var(--g-mn);color:#fff;border:none;border-radius:24px;padding:13px 30px;font-size:.95rem;font-weight:700;cursor:pointer;transition:all .2s}
+.btn-p:hover{background:var(--g-md);transform:translateY(-1px)}
+.btn-s{background:#fff;color:var(--g-md);border:1.5px solid var(--g-mn);border-radius:24px;padding:12px 28px;font-size:.95rem;font-weight:600;cursor:pointer;transition:all .2s}
+.btn-s:hover{background:var(--g-pl)}
+
+/* ── STATS BAR ── */
+.sbar{background:var(--g-dk);color:#fff;display:flex;justify-content:center;gap:3rem;padding:20px 2rem;flex-wrap:wrap}
+.sbar-item{text-align:center}
+.sbar-num{font-size:1.65rem;font-weight:900}
+.sbar-lbl{font-size:.72rem;color:var(--g-lt);text-transform:uppercase;letter-spacing:.1em;margin-top:2px}
+
+/* ── SECTIONS ── */
+section{padding:60px 2rem;max-width:1140px;margin:0 auto}
+.stitle{font-size:1.8rem;font-weight:900;color:var(--g-dk);margin-bottom:6px}
+.ssub{font-size:1rem;color:var(--gr4);margin-bottom:34px}
+
+/* ── GAME CARDS ── */
+.game-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;margin-bottom:26px}
+.gc{background:#fff;border-radius:var(--rlg);border:1.5px solid var(--g-lt);overflow:hidden;cursor:pointer;transition:all .22s;box-shadow:0 2px 10px rgba(0,0,0,.08);position:relative}
+.gc:hover{transform:translateY(-4px);box-shadow:0 8px 28px rgba(67,160,71,.18);border-color:var(--g-mn)}
+.gc.active{border-color:var(--g-mn);border-width:2.5px}
+.gc.active::after{content:'▶ Aktif';position:absolute;top:9px;right:9px;background:var(--g-mn);color:#fff;font-size:.68rem;font-weight:700;padding:3px 9px;border-radius:10px}
+.gc-thumb{height:96px;display:flex;align-items:center;justify-content:center;font-size:3.2rem}
+.gc-info{padding:11px 13px 15px}
+.gc-info h3{font-size:.92rem;font-weight:700;color:var(--g-dk);margin-bottom:4px}
+.gc-info p{font-size:.78rem;color:var(--gr4);line-height:1.5}
+.gc-badge{display:inline-block;margin-top:7px;font-size:.68rem;font-weight:700;padding:3px 8px;border-radius:8px}
+.b-easy{background:#E8F5E9;color:var(--g-md)}.b-med{background:#FFF8E1;color:#E65100}.b-hard{background:#FCE4EC;color:#B71C1C}.b-custom{background:#EDE7F6;color:#4A148C}
+.gc-del{position:absolute;bottom:8px;right:8px;background:#FCE4EC;border:none;border-radius:8px;padding:3px 8px;font-size:.7rem;color:#C62828;cursor:pointer;display:none}
+.gc:hover .gc-del{display:block}
+
+/* ── ADD GAME (hidden behind admin) ── */
+#admin-panel{display:none;background:#fff;border-radius:var(--rlg);border:2px solid var(--amber);padding:26px 24px;margin-bottom:24px}
+#admin-panel h3{font-size:1.05rem;font-weight:700;color:var(--gr9);margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.admin-badge{background:#FFF8E1;color:var(--amber);font-size:.72rem;padding:3px 10px;border-radius:10px;font-weight:700}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.fg{display:flex;flex-direction:column;gap:5px}
+.fg label{font-size:.8rem;font-weight:600;color:var(--gr7)}
+.fg input,.fg select,.fg textarea{border:1.5px solid #E0E0E0;border-radius:var(--rsm);padding:9px 12px;font-size:.88rem;color:var(--gr9);background:var(--gr1);transition:border-color .2s;resize:none}
+.fg input:focus,.fg select:focus,.fg textarea:focus{outline:none;border-color:var(--g-mn);background:#fff}
+.epk{display:flex;gap:7px;flex-wrap:wrap;margin-top:5px}
+.eo{font-size:1.35rem;cursor:pointer;padding:4px 7px;border-radius:7px;border:1.5px solid transparent;transition:all .15s}
+.eo:hover,.eo.sel{border-color:var(--g-mn);background:var(--g-pl)}
+.btn-add{background:var(--g-mn);color:#fff;border:none;border-radius:var(--rmd);padding:10px 24px;font-size:.9rem;font-weight:700;cursor:pointer;transition:background .2s}
+.btn-add:hover{background:var(--g-md)}
+
+/* ── HUD ── */
+.hud{display:flex;gap:9px;margin-bottom:12px;flex-wrap:wrap}
+.hc{background:#fff;border:1px solid var(--g-lt);border-radius:var(--rmd);padding:9px 15px;display:flex;align-items:center;gap:8px;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+.hc-icon{font-size:1.15rem}
+.hc-val{font-size:1.1rem;font-weight:800;color:var(--g-dk)}
+.hc-lbl{font-size:.7rem;color:var(--gr4)}
+.hc.urgent .hc-val{color:var(--red)}
+
+/* ── CANVAS ── */
+canvas{display:block;border-radius:var(--rlg);border:2px solid var(--g-lt);width:100%;cursor:crosshair}
+
+/* ── TOOLBAR ── */
+.toolbar{display:flex;gap:7px;margin-top:13px;flex-wrap:wrap;align-items:center}
+.tbtn{border:1.5px solid #D0D0D0;border-radius:var(--rmd);padding:8px 15px;font-size:.83rem;font-weight:600;cursor:pointer;background:#fff;color:var(--gr7);transition:all .15s}
+.tbtn:hover{border-color:var(--g-mn);color:var(--g-mn)}
+.tbtn.active{background:var(--g-mn);color:#fff;border-color:var(--g-mn)}
+.tbtn.dng{border-color:#FFCDD2}
+.tbtn.dng:hover{background:#FCE4EC;color:#C62828;border-color:#C62828}
+.tbtn:disabled{opacity:.4;cursor:not-allowed}
+#gmsg{margin-top:9px;font-size:.87rem;color:var(--gr4);min-height:18px;transition:color .3s}
+
+/* ── CLEAN BAR ── */
+.cbar-wrap{display:flex;align-items:center;gap:10px;margin-top:11px}
+.cbar-bg{flex:1;height:9px;background:#E0E0E0;border-radius:5px;overflow:hidden}
+.cbar-fill{height:100%;border-radius:5px;transition:width .4s,background .4s}
+.cbar-lbl{font-size:.77rem;color:var(--gr4);white-space:nowrap}
+
+/* ── END GAME MODAL ── */
+#end-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:500;align-items:center;justify-content:center}
+#end-modal.show{display:flex}
+.em-box{background:#fff;border-radius:24px;padding:36px 32px;max-width:560px;width:90%;max-height:90vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.em-icon{font-size:4rem;text-align:center;margin-bottom:12px}
+.em-title{font-size:1.6rem;font-weight:900;color:var(--g-dk);text-align:center;margin-bottom:4px}
+.em-score{font-size:2.8rem;font-weight:900;color:var(--g-mn);text-align:center;margin:10px 0}
+.em-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+.em-stat{background:var(--g-pl);border-radius:12px;padding:12px;text-align:center}
+.em-stat-num{font-size:1.4rem;font-weight:800;color:var(--g-dk)}
+.em-stat-lbl{font-size:.72rem;color:var(--gr4)}
+.em-edu{background:#F3F4F6;border-radius:14px;padding:18px 16px;margin:16px 0}
+.em-edu h4{font-size:1rem;font-weight:700;color:var(--g-dk);margin-bottom:10px}
+.em-edu-item{display:flex;gap:10px;align-items:flex-start;margin-bottom:9px;font-size:.85rem;color:var(--gr7);line-height:1.55}
+.em-edu-item span{font-size:1.2rem;flex-shrink:0}
+.em-btns{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.em-btns button{flex:1;padding:12px;border-radius:14px;border:none;font-size:.92rem;font-weight:700;cursor:pointer;transition:all .2s}
+.em-btn-p{background:var(--g-mn);color:#fff}.em-btn-p:hover{background:var(--g-md)}
+.em-btn-s{background:var(--gr1);color:var(--gr7)}.em-btn-s:hover{background:#E0E0E0}
+
+/* ── ADMIN LOGIN MODAL ── */
+#admin-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:600;align-items:center;justify-content:center}
+#admin-modal.show{display:flex}
+.am-box{background:#fff;border-radius:20px;padding:32px 28px;max-width:380px;width:90%;text-align:center}
+.am-box h3{font-size:1.2rem;font-weight:800;color:var(--gr9);margin-bottom:8px}
+.am-box p{font-size:.85rem;color:var(--gr4);margin-bottom:20px}
+.am-box input{width:100%;border:1.5px solid #E0E0E0;border-radius:10px;padding:11px 14px;font-size:1rem;text-align:center;letter-spacing:.2em;margin-bottom:14px;background:var(--gr1)}
+.am-box input:focus{outline:none;border-color:var(--g-mn)}
+.am-btns{display:flex;gap:10px}
+.am-ok{flex:1;background:var(--g-mn);color:#fff;border:none;border-radius:10px;padding:11px;font-size:.93rem;font-weight:700;cursor:pointer}
+.am-ok:hover{background:var(--g-md)}
+.am-cancel{flex:1;background:var(--gr1);color:var(--gr7);border:none;border-radius:10px;padding:11px;font-size:.93rem;font-weight:600;cursor:pointer}
+.am-err{color:var(--red);font-size:.82rem;margin-bottom:10px;display:none}
+
+/* ── INFO CARDS ── */
+.igrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.icard{background:#fff;border-radius:var(--rlg);border:1px solid var(--g-lt);padding:20px 18px;box-shadow:0 2px 10px rgba(0,0,0,.07)}
+.icard-icon{font-size:2rem;margin-bottom:10px}
+.icard h3{font-size:.97rem;font-weight:700;color:var(--g-dk);margin-bottom:5px}
+.icard p{font-size:.83rem;color:var(--gr4);line-height:1.65}
+
+/* ── FOOTER ── */
+footer{background:var(--g-dk);color:var(--g-lt);text-align:center;padding:28px 2rem;font-size:.84rem;margin-top:40px}
+
+/* ── TOAST ── */
+#toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(60px);background:var(--g-dk);color:#fff;padding:12px 24px;border-radius:24px;font-size:.9rem;font-weight:600;z-index:999;opacity:0;transition:all .35s;pointer-events:none;white-space:nowrap}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ── SOUND TOGGLE ── */
+.sound-btn{background:none;border:1.5px solid #D0D0D0;border-radius:50%;width:34px;height:34px;cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.sound-btn:hover{border-color:var(--g-mn)}
+
+/* ── IN-GAME EDU POPUP ── */
+#edu-popup{position:fixed;top:90px;right:24px;max-width:300px;background:#fff;border-radius:16px;border-left:5px solid var(--g-mn);box-shadow:0 10px 32px rgba(0,0,0,.18);padding:16px 18px;z-index:400;transform:translateX(360px);opacity:0;transition:transform .45s cubic-bezier(.34,1.4,.64,1),opacity .35s;pointer-events:none}
+#edu-popup.show{transform:translateX(0);opacity:1}
+#edu-popup .ep-head{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+#edu-popup .ep-icon{font-size:1.5rem}
+#edu-popup .ep-title{font-size:.72rem;font-weight:800;color:var(--g-mn);text-transform:uppercase;letter-spacing:.06em}
+#edu-popup .ep-text{font-size:.85rem;color:var(--gr7);line-height:1.5}
+@media(max-width:640px){
+  #edu-popup{right:12px;left:12px;max-width:none;top:auto;bottom:96px;transform:translateY(140px)}
+  #edu-popup.show{transform:translateY(0)}
+}
+
+@media(max-width:640px){
+  .form-row{grid-template-columns:1fr}
+  .nav-links{display:none}
+  .sbar{gap:1.4rem}
+  .em-stats{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#" id="nav-logo-trigger" onclick="return false;">🌿 Eco Hero</a>
+  <div class="nav-links">
+    <a href="#games">Mode Game</a>
+    <a href="#play">Main</a>
+    <a href="#info">Edukasi</a>
+  </div>
+  <div class="nav-right">
+    <button class="sound-btn" id="sound-toggle" title="Toggle suara">🔊</button>
+    <button class="nav-cta" onclick="scrollTo('play')">▶ Main Sekarang</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-leaf l1">🌳</div>
+  <div class="hero-leaf l2">🌱</div>
+  <div class="eyebrow">Game Edukasi Lingkungan</div>
+  <h1>Jaga <em>Bumi Kita</em><br>Mulai dari Sini</h1>
+  <p>Tanam pohon, bersihkan sampah, dan selamatkan ekosistem lewat berbagai mode game seru. Belajar sambil bermain!</p>
+  <div class="hero-btns">
+    <button class="btn-p" onclick="scrollTo('play')">🎮 Mulai Bermain</button>
+    <button class="btn-s" onclick="scrollTo('games')">Pilih Mode Game</button>
+  </div>
+</div>
+
+<!-- STATS BAR -->
+<div class="sbar">
+  <div class="sbar-item"><div class="sbar-num" id="gs-score">0</div><div class="sbar-lbl">Total Skor</div></div>
+  <div class="sbar-item"><div class="sbar-num" id="gs-trees">0</div><div class="sbar-lbl">Pohon Ditanam</div></div>
+  <div class="sbar-item"><div class="sbar-num" id="gs-trash">0</div><div class="sbar-lbl">Sampah Dibersihkan</div></div>
+  <div class="sbar-item"><div class="sbar-num" id="gs-sess">0</div><div class="sbar-lbl">Sesi Selesai</div></div>
+</div>
+
+<!-- GAMES SECTION -->
+<section id="games">
+  <div class="stitle">🎮 Pilih Mode Game</div>
+  <div class="ssub">Setiap mode punya tema & tantangan lingkungan unik. Aksi dalam game menyesuaikan kategori otomatis.</div>
+  <div class="game-grid" id="game-grid"></div>
+
+  <!-- ADMIN PANEL (hidden by default) -->
+  <div id="admin-panel">
+    <h3>🔐 Panel Admin — Tambah Mode Game <span class="admin-badge">Admin Only</span>
+      <button onclick="closeAdmin()" style="margin-left:auto;background:none;border:none;cursor:pointer;font-size:1.1rem;color:var(--gr4)">✕</button>
+    </h3>
+    <div class="form-row">
+      <div class="fg"><label>Nama Mode Game</label><input type="text" id="n-name" placeholder="cth: Penjaga Pantai" maxlength="32"></div>
+      <div class="fg"><label>Kategori Lingkungan</label>
+        <select id="n-cat">
+          <option value="forest">🌲 Hutan</option>
+          <option value="ocean">🌊 Lautan</option>
+          <option value="city">🏙️ Perkotaan</option>
+          <option value="desert">🌵 Padang/Gurun</option>
+          <option value="farm">🌾 Pertanian</option>
+          <option value="mountain">🏔️ Pegunungan</option>
+          <option value="wetland">🦆 Lahan Basah</option>
+          <option value="arctic">🧊 Arktik</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="fg"><label>Tingkat Kesulitan</label>
+        <select id="n-diff"><option value="easy">Mudah</option><option value="med">Sedang</option><option value="hard">Sulit</option></select>
+      </div>
+      <div class="fg"><label>Pilih Ikon</label>
+        <div class="epk" id="epk">🌲🌊🏙️🌵🌾🏔️🦆🧊🌋🦁🐠🌻🔥💨🌧️🌍🐦🐟🌴🦋</div>
+      </div>
+    </div>
+    <div class="fg" style="margin-bottom:12px"><label>Deskripsi Singkat</label>
+      <textarea id="n-desc" rows="2" placeholder="Jelaskan tantangan lingkungan dalam game ini..." maxlength="120"></textarea>
+    </div>
+    <div class="form-row">
+      <div class="fg"><label>Warna Langit</label><input type="color" id="n-sky" value="#87CEEB" style="height:40px;padding:4px"></div>
+      <div class="fg"><label>Warna Tanah/Dasar</label><input type="color" id="n-gnd" value="#4CAF50" style="height:40px;padding:4px"></div>
+    </div>
+    <div style="margin-top:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+      <button class="btn-add" onclick="addCustomGame()">➕ Tambah Mode Game</button>
+      <span style="font-size:.8rem;color:var(--gr4)">Aksi akan otomatis disesuaikan dengan kategori yang dipilih</span>
+    </div>
+  </div>
+</section>
+
+<!-- GAME PLAY -->
+<section id="play" style="padding-top:10px">
+  <div style="display:flex;align-items:center;gap:14px;margin-bottom:16px;flex-wrap:wrap">
+    <div style="font-size:1.35rem;font-weight:900;color:var(--g-dk)" id="mode-title">🌲 Hutan Tropis</div>
+    <div style="font-size:.77rem;font-weight:700;padding:5px 12px;background:var(--g-pl);color:var(--g-md);border-radius:12px" id="mode-diff">Mudah</div>
+    <div style="font-size:.77rem;padding:5px 12px;background:#FFF8E1;color:#E65100;border-radius:12px" id="mode-cat">Kategori: Hutan</div>
+  </div>
+
+  <div class="hud">
+    <div class="hc"><div class="hc-icon">🏆</div><div><div class="hc-val" id="h-score">0</div><div class="hc-lbl">Skor</div></div></div>
+    <div class="hc"><div class="hc-icon">🌱</div><div><div class="hc-val" id="h-trees">0</div><div class="hc-lbl">Pohon</div></div></div>
+    <div class="hc"><div class="hc-icon">🗑️</div><div><div class="hc-val" id="h-trash">0</div><div class="hc-lbl">Dibersihkan</div></div></div>
+    <div class="hc"><div class="hc-icon">⚡</div><div><div class="hc-val" id="h-combo">x1</div><div class="hc-lbl">Combo</div></div></div>
+    <div class="hc" id="hud-time-card"><div class="hc-icon">⏱️</div><div><div class="hc-val" id="h-time">5:00</div><div class="hc-lbl">Waktu</div></div></div>
+  </div>
+
+  <canvas id="gc" width="1000" height="430"></canvas>
+
+  <div id="edu-popup">
+    <div class="ep-head"><span class="ep-icon" id="ep-icon">🌍</span><span class="ep-title">Tahukah Kamu?</span></div>
+    <div class="ep-text" id="ep-text"></div>
+  </div>
+
+  <div class="cbar-wrap">
+    <span class="cbar-lbl">Kesehatan Lingkungan</span>
+    <div class="cbar-bg"><div class="cbar-fill" id="cbar" style="width:100%;background:#43A047"></div></div>
+    <span class="cbar-lbl" id="cbar-pct">100%</span>
+  </div>
+
+  <div class="toolbar" id="toolbar"></div>
+  <div id="gmsg">🌍 Pilih aksi dan klik di area game untuk mulai menjaga lingkungan!</div>
+</section>
+
+<!-- INFO -->
+<section id="info">
+  <div class="stitle">📚 Mengapa Lingkungan Penting?</div>
+  <div class="ssub">Setiap aksi dalam game mencerminkan dampak nyata di bumi kita.</div>
+  <div class="igrid">
+    <div class="icard"><div class="icard-icon">🌲</div><h3>Tanam Pohon</h3><p>Satu pohon dewasa menyerap hingga 21 kg CO₂ per tahun dan menghasilkan oksigen untuk 4 orang.</p></div>
+    <div class="icard"><div class="icard-icon">🗑️</div><h3>Kurangi Sampah</h3><p>Indonesia menghasilkan 68 juta ton sampah per tahun. Membuang sampah pada tempatnya menyelamatkan satwa liar.</p></div>
+    <div class="icard"><div class="icard-icon">♻️</div><h3>Daur Ulang</h3><p>Mendaur ulang aluminium menghemat 95% energi dibanding membuat baru. Setiap botol yang didaur ulang punya makna.</p></div>
+    <div class="icard"><div class="icard-icon">💧</div><h3>Hemat Air</h3><p>Hanya 3% air di bumi yang tawar. Menyiram tanaman dengan bijak menjaga siklus hidrologi tetap seimbang.</p></div>
+    <div class="icard"><div class="icard-icon">☀️</div><h3>Energi Terbarukan</h3><p>Panel surya mengubah sinar matahari menjadi listrik bersih. Satu panel rata-rata menghemat 1 ton CO₂ per tahun.</p></div>
+    <div class="icard"><div class="icard-icon">🌊</div><h3>Jaga Lautan</h3><p>Lautan menyerap 30% CO₂ dunia. Memelihara terumbu karang melindungi 25% spesies laut yang ada.</p></div>
+  </div>
+</section>
+
+<footer>
+  <strong>🌿 Eco Hero</strong> — Game edukasi kesehatan lingkungan<br>
+  <span style="opacity:.7;font-size:.8rem;margin-top:6px;display:block">Dibuat dengan ❤️ untuk generasi penjaga bumi - Muhammad Agil Saputro, Mahasiswa Kesehatan Lingkungan</span>
+</footer>
+
+<div id="toast"></div>
+
+<!-- ADMIN LOGIN MODAL -->
+<div id="admin-modal">
+  <div class="am-box">
+    <div style="font-size:2.5rem;margin-bottom:8px">🔐</div>
+    <h3>Login Admin</h3>
+    <p>Masukkan password untuk mengakses panel tambah mode game.</p>
+    <div class="am-err" id="am-err">Password salah! Coba lagi.</div>
+    <input type="password" id="am-pw" placeholder="••••••••" onkeydown="if(event.key==='Enter')checkAdmin()">
+    <div class="am-btns">
+      <button class="am-cancel" onclick="closeAdminModal()">Batal</button>
+      <button class="am-ok" onclick="checkAdmin()">Masuk</button>
+    </div>
+  </div>
+</div>
+
+<!-- END GAME MODAL -->
+<div id="end-modal">
+  <div class="em-box">
+    <div class="em-icon" id="em-icon">🏆</div>
+    <div class="em-title" id="em-title">Permainan Selesai!</div>
+    <div class="em-score" id="em-score">0</div>
+    <div class="em-stats">
+      <div class="em-stat"><div class="em-stat-num" id="em-trees">0</div><div class="em-stat-lbl">🌱 Pohon</div></div>
+      <div class="em-stat"><div class="em-stat-num" id="em-trash">0</div><div class="em-stat-lbl">🗑️ Dibersihkan</div></div>
+      <div class="em-stat"><div class="em-stat-num" id="em-combo">1</div><div class="em-stat-lbl">⚡ Max Combo</div></div>
+    </div>
+    <div class="em-edu" id="em-edu">
+      <h4>📚 Fakta Lingkungan dari Mode Ini</h4>
+    </div>
+    <div class="em-btns">
+      <button class="em-btns em-btn-p" onclick="replayGame()" style="flex:1;padding:12px;border-radius:14px;border:none;font-size:.92rem;font-weight:700;cursor:pointer;background:var(--g-mn);color:#fff">🔄 Main Lagi</button>
+      <button class="em-btns em-btn-s" onclick="closeEndModal()" style="flex:1;padding:12px;border-radius:14px;border:none;font-size:.92rem;font-weight:700;cursor:pointer;background:var(--gr1);color:var(--gr7)">📋 Pilih Mode Lain</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════
+//  GLOBAL STATE
+// ═══════════════════════════════════════════════
+const ADMIN_PASSWORD = 'ecohero123';
+let adminLoggedIn = false;
+let soundEnabled = true;
+let audioCtx = null;
+
+// Global cumulative stats
+let gScore=0, gTrees=0, gTrash=0, gSess=0;
+
+// Game state
+let score=0, treeCount=0, trashCleaned=0, cleanPct=100;
+let combo=1, maxCombo=1, lastActionTime=0;
+let currentTool='tree', animFrame=0;
+let objects=[], particles=[], trashItems=[];
+let clouds=[], birds=[];
+let timeLeft=300, timerRunning=false, timerInterval=null;
+let selectedEmoji='🌲';
+let loopId=null;
+
+const W=1000, H=430;
+const canvas=document.getElementById('gc');
+const ctx=canvas.getContext('2d');
+canvas.width=W; canvas.height=H;
+
+// ═══════════════════════════════════════════════
+//  CATEGORY DEFINITIONS
+//  Each category defines: tools, trashIcons, eduFacts, colors
+// ═══════════════════════════════════════════════
+const CATEGORIES = {
+  forest: {
+    label:'Hutan',
+    tools:['tree','water','clean','recycle','fertilize'],
+    trashIcons:['🗑️','🥤','📦','🧴','🚬'],
+    spawnRate:5,
+    bgDraw:'forest',
+    eduFacts:[
+      {icon:'🌲',text:'Hutan tropis menyimpan lebih dari 50% keanekaragaman hayati bumi meski hanya menutupi 6% daratan.'},
+      {icon:'🌬️',text:'Deforestasi menyumbang 15% emisi gas rumah kaca global setiap tahunnya.'},
+      {icon:'🐒',text:'Lebih dari 70% hewan dan tumbuhan dunia hidup di dalam hutan.'},
+      {icon:'💧',text:'Hutan berperan sebagai spons raksasa yang menyerap dan menyimpan air hujan.'},
+      {icon:'🌡️',text:'Satu hektar hutan dapat menyerap sekitar 6 ton CO₂ per tahun dari atmosfer.'},
+    ]
+  },
+  ocean: {
+    label:'Lautan',
+    tools:['netclean','coral','clean','recycle','dive'],
+    trashIcons:['🧴','🥤','🛍️','🔩','🪣'],
+    spawnRate:6,
+    bgDraw:'ocean',
+    eduFacts:[
+      {icon:'🌊',text:'Lautan menghasilkan lebih dari 50% oksigen yang kita hirup melalui fitoplankton.'},
+      {icon:'🐢',text:'Setiap tahun 8 juta ton plastik masuk ke lautan, membunuh lebih dari 1 juta makhluk laut.'},
+      {icon:'🪸',text:'Terumbu karang menutupi kurang dari 1% dasar laut namun mendukung 25% spesies laut.'},
+      {icon:'🐳',text:'Paus biru, hewan terbesar di bumi, terancam punah akibat polusi suara & sampah laut.'},
+      {icon:'🌡️',text:'Lautan menyerap 93% panas berlebih akibat perubahan iklim yang terjadi di bumi.'},
+    ]
+  },
+  city: {
+    label:'Perkotaan',
+    tools:['solar','recycle','clean','plant','bike'],
+    trashIcons:['🗑️','📦','🧴','🥡','🔋'],
+    spawnRate:7,
+    bgDraw:'city',
+    eduFacts:[
+      {icon:'🏙️',text:'Kota-kota menyumbang 70% emisi CO₂ global, namun hanya menempati 3% luas daratan bumi.'},
+      {icon:'☀️',text:'Energi surya adalah sumber energi yang paling cepat berkembang di dunia saat ini.'},
+      {icon:'🚲',text:'Mengganti perjalanan mobil dengan sepeda dapat mengurangi emisi karbon hingga 67%.'},
+      {icon:'🌳',text:'Pohon di perkotaan dapat menurunkan suhu lingkungan sekitar 2-8 derajat Celcius.'},
+      {icon:'♻️',text:'Mendaur ulang 1 ton kertas menghemat 17 pohon, 7.000 galon air, dan 380 galon minyak.'},
+    ]
+  },
+  desert: {
+    label:'Padang/Gurun',
+    tools:['tree','water','shade','seed','barrier'],
+    trashIcons:['🧴','🥤','🛍️','🔩','📦'],
+    spawnRate:3,
+    bgDraw:'desert',
+    eduFacts:[
+      {icon:'🌵',text:'Gurun mencakup sepertiga permukaan bumi dan terus meluas akibat deforestasi & perubahan iklim.'},
+      {icon:'💧',text:'Tanah gurun kehilangan air 20x lebih cepat dari hutan. Setiap tetes air sangat berharga.'},
+      {icon:'🌱',text:'Program penghijauan Great Green Wall Afrika berhasil mengembalikan 12 juta hektar lahan.'},
+      {icon:'☀️',text:'Gurun Sahara menerima energi matahari yang cukup untuk memenuhi kebutuhan listrik seluruh dunia.'},
+      {icon:'🦎',text:'Hewan gurun punya adaptasi luar biasa namun sangat rentan terhadap perubahan ekosistem.'},
+    ]
+  },
+  farm: {
+    label:'Pertanian',
+    tools:['seed','water','compost','clean','fence'],
+    trashIcons:['🧴','📦','🥤','🚬','🔩'],
+    spawnRate:5,
+    bgDraw:'farm',
+    eduFacts:[
+      {icon:'🌾',text:'Pertanian organik dapat mengurangi penggunaan energi hingga 50% dibanding pertanian konvensional.'},
+      {icon:'🐝',text:'Lebah bertanggung jawab atas penyerbukan 70% tanaman pangan yang dikonsumsi manusia.'},
+      {icon:'🌍',text:'Sepertiga makanan yang diproduksi dunia terbuang sia-sia, setara 1,3 miliar ton per tahun.'},
+      {icon:'💧',text:'Pertanian menyumbang 70% penggunaan air bersih global. Irigasi efisien sangat penting.'},
+      {icon:'🐛',text:'Tanah sehat mengandung miliaran mikroorganisme per sendok teh yang mendukung pertumbuhan.'},
+    ]
+  },
+  mountain: {
+    label:'Pegunungan',
+    tools:['tree','clean','trail','snow','recycle'],
+    trashIcons:['🥤','📦','🧴','🛍️','🔩'],
+    spawnRate:4,
+    bgDraw:'mountain',
+    eduFacts:[
+      {icon:'🏔️',text:'Pegunungan menyediakan air bersih bagi lebih dari 50% populasi dunia melalui aliran sungai.'},
+      {icon:'❄️',text:'Gletser di pegunungan mencair 2x lebih cepat dalam 20 tahun terakhir akibat pemanasan global.'},
+      {icon:'🦅',text:'Ekosistem pegunungan adalah rumah bagi banyak spesies endemik yang tak ditemukan di tempat lain.'},
+      {icon:'🌲',text:'Hutan pegunungan berfungsi sebagai penahan longsor dan banjir bandang di daerah bawah.'},
+      {icon:'💨',text:'Angin pegunungan mengandung udara paling bersih di dunia, bebas dari polusi industri.'},
+    ]
+  },
+  wetland: {
+    label:'Lahan Basah',
+    tools:['plant','water','clean','netclean','recycle'],
+    trashIcons:['🛍️','🥤','🔩','🧴','📦'],
+    spawnRate:6,
+    bgDraw:'wetland',
+    eduFacts:[
+      {icon:'🦆',text:'Lahan basah menyediakan habitat bagi lebih dari 40% spesies di bumi, termasuk ribuan burung.'},
+      {icon:'💧',text:'Lahan basah mampu memurnikan air secara alami layaknya ginjal ekosistem bumi.'},
+      {icon:'🌿',text:'Rawa gambut menyimpan lebih banyak karbon per hektar dibanding jenis ekosistem lainnya.'},
+      {icon:'🐸',text:'Amfibi adalah indikator kesehatan lingkungan. Populasinya turun 40% dalam 50 tahun terakhir.'},
+      {icon:'🌊',text:'Mangrove dan lahan basah pesisir melindungi garis pantai dari abrasi dan tsunami.'},
+    ]
+  },
+  arctic: {
+    label:'Arktik',
+    tools:['ice','clean','recycle','temp','monitor'],
+    trashIcons:['🥤','🛍️','🔩','📦','🧴'],
+    spawnRate:4,
+    bgDraw:'arctic',
+    eduFacts:[
+      {icon:'🧊',text:'Es Arktik mencair 3x lebih cepat dari rata-rata global, mengancam habitat beruang kutub.'},
+      {icon:'🐧',text:'Populasi penguin emperor turun 40% sejak 1970 akibat hilangnya es laut dan perubahan iklim.'},
+      {icon:'🌡️',text:'Mencairnya permafrost melepaskan metana, gas rumah kaca 80x lebih kuat dari CO₂.'},
+      {icon:'🌊',text:'Kenaikan permukaan laut 1 meter dapat menenggelamkan kota pesisir berpenduduk 150 juta jiwa.'},
+      {icon:'🔬',text:'Arktik adalah laboratorium alami perubahan iklim yang memengaruhi cuaca seluruh dunia.'},
+    ]
+  },
+
+  // ═══════════════════════════════════════════════
+  //  KATEGORI BARU: MAKANAN, KESEHATAN &
+  //  PENYAKIT BERBASIS LINGKUNGAN
+  //  Setiap fakta edukasi dibuat PANJANG dan rinci
+  //  agar pemain mendapat informasi yang benar-benar
+  //  bermanfaat, bukan sekadar slogan singkat.
+  // ═══════════════════════════════════════════════
+
+  foodsafety: {
+    label:'Keamanan Pangan',
+    tools:['washfood','coldchain','clean','inspect','compost'],
+    trashIcons:['🍔','🥫','🧴','📦','🥡'],
+    spawnRate:5,
+    bgDraw:'foodsafety',
+    eduFacts:[
+      {icon:'🦠',text:'Makanan yang terkontaminasi bakteri seperti Salmonella, E. coli, dan Listeria menyebabkan sekitar 600 juta kasus penyakit dan 420.000 kematian setiap tahun di seluruh dunia. Kontaminasi sering terjadi akibat penyimpanan suhu yang salah, peralatan dapur yang kotor, atau air pencuci yang tidak bersih, sehingga mencuci bahan makanan mentah dan memasak hingga matang sempurna adalah langkah pencegahan paling efektif.'},
+      {icon:'🧼',text:'Mencuci tangan dengan sabun selama minimal 20 detik sebelum mengolah makanan dapat menurunkan risiko penyakit diare hingga 40% dan infeksi saluran pernapasan hingga 20%, karena tangan adalah jalur utama perpindahan kuman dari permukaan benda ke makanan yang akan dikonsumsi.'},
+      {icon:'❄️',text:'Rantai dingin (cold chain) yang terputus saat distribusi makanan, misalnya daging atau susu yang dibiarkan di suhu ruang terlalu lama, mempercepat pertumbuhan bakteri patogen secara eksponensial; setiap kenaikan 10°C di atas suhu aman dapat menggandakan jumlah bakteri hanya dalam 20-30 menit.'},
+      {icon:'🌾',text:'Penggunaan pestisida kimia berlebihan pada hasil pertanian dapat meninggalkan residu yang terakumulasi dalam tubuh manusia dari waktu ke waktu, terkait dengan gangguan hormon, masalah perkembangan saraf pada anak, dan peningkatan risiko beberapa jenis kanker jika terpapar dalam jangka panjang.'},
+      {icon:'♻️',text:'Sekitar 1,3 miliar ton makanan terbuang sia-sia setiap tahun secara global; pengelolaan sisa makanan menjadi kompos bukan hanya mengurangi limbah ke tempat pembuangan akhir, tetapi juga memutus rantai gas metana yang terbentuk dari pembusukan makanan di lingkungan anaerobik tempat pembuangan sampah.'},
+    ]
+  },
+
+  nutrition: {
+    label:'Gizi & Kesehatan',
+    tools:['plant','harvest','clean','educate','water'],
+    trashIcons:['🍟','🥤','🍬','🍫','📦'],
+    spawnRate:5,
+    bgDraw:'nutrition',
+    eduFacts:[
+      {icon:'🥦',text:'Konsumsi sayur dan buah yang cukup, idealnya 400 gram atau setara 5 porsi per hari menurut WHO, dapat menurunkan risiko penyakit jantung, stroke, dan beberapa jenis kanker hingga 20-30%, karena kandungan serat, vitamin, dan antioksidan di dalamnya membantu melindungi sel tubuh dari kerusakan akibat radikal bebas.'},
+      {icon:'🍬',text:'Konsumsi gula tambahan yang berlebihan dikaitkan dengan peningkatan risiko obesitas, diabetes tipe 2, dan penyakit hati berlemak; WHO merekomendasikan asupan gula tambahan tidak lebih dari 10% dari total kalori harian, idealnya di bawah 5% untuk manfaat kesehatan tambahan.'},
+      {icon:'🧂',text:'Konsumsi garam (natrium) berlebih merupakan salah satu penyebab utama hipertensi yang meningkatkan risiko stroke dan penyakit jantung; batas aman konsumsi garam harian menurut WHO adalah kurang dari 5 gram atau sekitar satu sendok teh per hari.'},
+      {icon:'🌽',text:'Pola makan yang terlalu bergantung pada makanan ultra-proses (tinggi gula, lemak jenuh, dan pengawet) bukan hanya berdampak pada kesehatan individu, tetapi juga mendorong sistem produksi pangan monokultur yang menurunkan keanekaragaman hayati dan meningkatkan penggunaan pestisida dalam skala besar.'},
+      {icon:'💧',text:'Dehidrasi ringan saja sudah dapat menurunkan konsentrasi, mood, dan fungsi kognitif; kebutuhan air harian rata-rata orang dewasa adalah sekitar 2-2,5 liter, namun kebutuhan ini meningkat di lingkungan yang panas, tercemar udara, atau saat beraktivitas fisik berat.'},
+    ]
+  },
+
+  airquality: {
+    label:'Kualitas Udara & Penyakit Pernapasan',
+    tools:['plant','solar','filter','monitor','bike'],
+    trashIcons:['🚬','🔋','🛢️','🧴','📦'],
+    spawnRate:6,
+    bgDraw:'airquality',
+    eduFacts:[
+      {icon:'🌫️',text:'Polusi udara menyebabkan sekitar 7 juta kematian dini setiap tahun di seluruh dunia menurut WHO, menjadikannya salah satu risiko kesehatan lingkungan terbesar; partikel halus PM2.5 dapat masuk jauh ke dalam paru-paru bahkan ke aliran darah, memicu penyakit jantung, stroke, dan kanker paru-paru.'},
+      {icon:'🫁',text:'Anak-anak yang tumbuh di lingkungan dengan kualitas udara buruk memiliki risiko lebih tinggi mengalami asma, infeksi saluran pernapasan akut, dan gangguan perkembangan paru-paru yang dapat berdampak hingga dewasa, karena sistem pernapasan mereka masih dalam tahap pertumbuhan dan lebih sensitif terhadap zat pencemar.'},
+      {icon:'🏭',text:'Pembakaran bahan bakar fosil oleh kendaraan dan industri melepaskan nitrogen dioksida (NO₂) dan sulfur dioksida (SO₂) yang dapat memicu peradangan saluran pernapasan, memperburuk kondisi asma, dan berkontribusi pada terbentuknya hujan asam yang merusak ekosistem tanah dan air.'},
+      {icon:'🌳',text:'Satu pohon dewasa dapat menyaring hingga 27 kilogram polutan udara per tahun, termasuk partikel debu, ozon permukaan tanah, dan karbon monoksida, sehingga penghijauan kota secara langsung berkontribusi pada penurunan angka penyakit pernapasan di wilayah urban yang padat.'},
+      {icon:'😷',text:'Indeks Kualitas Udara (AQI) di atas 150 dikategorikan tidak sehat dan dapat memicu gejala pada kelompok rentan seperti lansia, anak-anak, ibu hamil, dan penderita penyakit jantung atau paru-paru kronis; memantau AQI harian membantu masyarakat menentukan kapan aman beraktivitas di luar ruangan.'},
+    ]
+  },
+
+  watersanitation: {
+    label:'Air Bersih & Sanitasi',
+    tools:['filterwater','clean','wash','pipe','monitor'],
+    trashIcons:['🧴','🛍️','🪣','🔩','📦'],
+    spawnRate:6,
+    bgDraw:'watersanitation',
+    eduFacts:[
+      {icon:'🚰',text:'Sekitar 2 miliar orang di dunia masih belum memiliki akses ke air minum yang dikelola secara aman, dan kekurangan ini menjadi penyebab utama penyakit diare yang menewaskan lebih dari 480.000 anak balita setiap tahun, sebagian besar di negara berkembang dengan sanitasi terbatas.'},
+      {icon:'🦠',text:'Air yang tercemar limbah domestik dan tinja dapat membawa patogen penyebab kolera, tifus, hepatitis A, dan disentri; penyediaan sanitasi yang layak serta pengolahan air limbah sebelum dibuang ke sungai dapat memutus rantai penularan penyakit-penyakit ini secara signifikan.'},
+      {icon:'🏭',text:'Limbah industri yang dibuang langsung ke sungai tanpa pengolahan dapat mengandung logam berat seperti merkuri, kadmium, dan timbal yang terakumulasi dalam tubuh ikan dan biota air, lalu berpindah ke manusia melalui konsumsi, menyebabkan kerusakan ginjal, gangguan saraf, dan masalah perkembangan pada anak.'},
+      {icon:'🧼',text:'Sanitasi yang buruk dan kurangnya fasilitas cuci tangan di sekolah dan rumah tangga berkontribusi pada penyebaran cacingan (kecacingan), kondisi yang dapat menyebabkan anemia, malnutrisi, dan terganggunya pertumbuhan fisik serta kognitif anak dalam jangka panjang.'},
+      {icon:'💧',text:'Setiap 1 dolar yang diinvestasikan dalam akses air bersih dan sanitasi diperkirakan menghasilkan pengembalian ekonomi hingga 4 dolar melalui penurunan biaya kesehatan dan peningkatan produktivitas, menjadikan investasi sanitasi sebagai salah satu langkah kesehatan masyarakat paling efisien.'},
+    ]
+  },
+
+  vectorborne: {
+    label:'Penyakit Tular Vektor',
+    tools:['fogging','netclean','clean','drain','educate'],
+    trashIcons:['🪣','🛞','🥤','📦','🧴'],
+    spawnRate:6,
+    bgDraw:'vectorborne',
+    eduFacts:[
+      {icon:'🦟',text:'Nyamuk adalah hewan paling mematikan di dunia bagi manusia karena menjadi vektor penyakit seperti malaria, demam berdarah dengue (DBD), chikungunya, dan zika; malaria saja menyebabkan lebih dari 600.000 kematian setiap tahun, mayoritas anak-anak di bawah usia lima tahun di wilayah tropis.'},
+      {icon:'🪣',text:'Genangan air bersih yang dibiarkan terbuka, seperti di kaleng bekas, ban bekas, atau bak yang tidak ditutup, menjadi tempat ideal nyamuk Aedes aegypti bertelur; menguras dan menutup tempat penampungan air secara rutin adalah cara paling efektif memutus siklus hidup nyamuk penyebab DBD.'},
+      {icon:'🌡️',text:'Perubahan iklim memperluas wilayah geografis tempat nyamuk pembawa penyakit dapat hidup dan berkembang biak, karena suhu yang lebih hangat memungkinkan nyamuk bertahan di daerah dataran tinggi dan musim dingin yang sebelumnya terlalu dingin bagi mereka untuk berkembang biak.'},
+      {icon:'🏞️',text:'Deforestasi dan perubahan tata guna lahan dapat meningkatkan kontak antara manusia dan hewan liar pembawa penyakit, sebuah proses yang disebut "spillover", yang menjadi salah satu jalur utama munculnya penyakit zoonosis baru yang berpotensi menjadi wabah atau pandemi.'},
+      {icon:'🛡️',text:'Penggunaan kelambu berinsektisida dan penyemprotan (fogging) yang tepat sasaran telah berhasil menurunkan angka kasus malaria global lebih dari 40% sejak tahun 2000, menunjukkan bahwa pengendalian vektor berbasis lingkungan adalah strategi kesehatan masyarakat yang sangat efektif dan hemat biaya.'},
+    ]
+  },
+
+  toxicwaste: {
+    label:'Limbah B3 & Kesehatan',
+    tools:['hazsuit','clean','recycle','barrier','monitor'],
+    trashIcons:['☢️','🔋','🧪','🛢️','💉'],
+    spawnRate:5,
+    bgDraw:'toxicwaste',
+    eduFacts:[
+      {icon:'☣️',text:'Limbah Bahan Berbahaya dan Beracun (B3) seperti baterai bekas, limbah elektronik, dan bahan kimia industri yang dibuang sembarangan dapat mencemari tanah dan air tanah selama puluhan tahun, karena banyak zat seperti merkuri dan timbal tidak terurai secara alami di lingkungan.'},
+      {icon:'🧠',text:'Paparan timbal (Pb), yang sering ditemukan pada limbah elektronik dan cat lama, sangat berbahaya bagi anak-anak karena dapat mengganggu perkembangan otak secara permanen, menurunkan IQ, dan menyebabkan gangguan perilaku, bahkan pada tingkat paparan yang dulu dianggap aman.'},
+      {icon:'🏥',text:'Limbah medis seperti jarum suntik, obat kedaluwarsa, dan bahan infeksius yang tidak dikelola dengan benar dapat menjadi sumber penularan penyakit dan menyebabkan luka serta infeksi bagi petugas kebersihan maupun masyarakat yang tidak sengaja terpapar di tempat pembuangan sampah terbuka.'},
+      {icon:'🌾',text:'Pencemaran tanah oleh logam berat dapat masuk ke rantai makanan melalui tanaman yang menyerapnya dari tanah, sehingga manusia yang mengonsumsi hasil pertanian dari lahan tercemar berisiko mengalami akumulasi racun dalam tubuh meski tidak terpapar limbah secara langsung.'},
+      {icon:'♻️',text:'Daur ulang limbah elektronik (e-waste) secara aman dapat memulihkan logam berharga seperti emas, perak, dan tembaga sekaligus mencegah pelepasan zat beracun ke lingkungan; sayangnya kurang dari 20% limbah elektronik dunia didaur ulang secara resmi dan aman saat ini.'},
+    ]
+  },
+
+  climatehealth: {
+    label:'Iklim & Kesehatan Masyarakat',
+    tools:['solar','plant','cooling','monitor','educate'],
+    trashIcons:['🛢️','🔋','🧴','📦','🥤'],
+    spawnRate:5,
+    bgDraw:'climatehealth',
+    eduFacts:[
+      {icon:'🌡️',text:'Gelombang panas ekstrem yang semakin sering terjadi akibat perubahan iklim dapat menyebabkan heat stroke, memperburuk penyakit jantung dan ginjal, serta meningkatkan angka kematian terutama pada lansia, pekerja luar ruangan, dan masyarakat tanpa akses pendingin udara yang memadai.'},
+      {icon:'🌪️',text:'Bencana terkait cuaca ekstrem seperti banjir dan badai tidak hanya menyebabkan korban langsung, tetapi juga memicu krisis kesehatan mental jangka panjang seperti gangguan stres pasca-trauma (PTSD), kecemasan, dan depresi pada para penyintas akibat hilangnya tempat tinggal dan mata pencaharian.'},
+      {icon:'🌾',text:'Perubahan pola curah hujan dan suhu akibat krisis iklim mengganggu produktivitas pertanian global, yang diperkirakan dapat meningkatkan risiko malnutrisi pada puluhan juta orang tambahan pada tahun 2050 jika tidak ada langkah adaptasi yang memadai.'},
+      {icon:'🏥',text:'WHO memperkirakan perubahan iklim dapat menyebabkan sekitar 250.000 kematian tambahan setiap tahun antara 2030-2050 akibat malnutrisi, malaria, diare, dan tekanan panas, menjadikan krisis iklim sebagai salah satu ancaman kesehatan masyarakat terbesar abad ini.'},
+      {icon:'🌳',text:'Ruang hijau perkotaan seperti taman dan pepohonan tidak hanya menurunkan suhu lingkungan melalui efek pendinginan alami, tetapi juga terbukti menurunkan tingkat stres, meningkatkan aktivitas fisik warga, dan berkontribusi pada kesehatan mental masyarakat perkotaan secara keseluruhan.'},
+    ]
+  },
+
+  pesticide: {
+    label:'Pertanian Sehat & Pestisida',
+    tools:['organic','compost','water','inspect','seed'],
+    trashIcons:['🧴','🛢️','📦','🥫','🚬'],
+    spawnRate:4,
+    bgDraw:'pesticide',
+    eduFacts:[
+      {icon:'🧪',text:'Petani yang terpapar pestisida kimia secara langsung dan berulang tanpa alat pelindung memiliki risiko lebih tinggi mengalami gangguan saraf, masalah pernapasan, gangguan hormon reproduksi, dan dalam kasus paparan akut yang parah dapat menyebabkan keracunan organofosfat yang mengancam jiwa.'},
+      {icon:'🐝',text:'Pestisida golongan neonikotinoid terbukti berkontribusi pada penurunan populasi lebah dan serangga penyerbuk lainnya secara global; karena lebah berperan dalam penyerbukan sekitar 70% tanaman pangan dunia, penurunan populasinya berdampak langsung pada ketahanan pangan jangka panjang.'},
+      {icon:'🌊',text:'Residu pestisida dan pupuk kimia yang terbawa air hujan dari lahan pertanian (runoff) dapat mencemari sungai dan danau, menyebabkan ledakan alga (algal bloom) yang menghabiskan oksigen di air dan membunuh ikan dalam skala besar, sebuah fenomena yang disebut eutrofikasi.'},
+      {icon:'🥗',text:'Pertanian organik dan metode pengendalian hama terpadu (PHT) yang mengandalkan predator alami, rotasi tanaman, dan pestisida nabati dapat menjaga hasil panen tetap baik sekaligus mengurangi residu kimia berbahaya pada makanan yang akhirnya dikonsumsi oleh keluarga kita.'},
+      {icon:'🔬',text:'Beberapa studi epidemiologi jangka panjang mengaitkan paparan pestisida kronis dengan peningkatan risiko penyakit Parkinson dan beberapa jenis kanker pada populasi petani, sehingga edukasi penggunaan dosis yang tepat dan alat pelindung diri menjadi sangat penting bagi kesehatan pekerja pertanian.'},
+    ]
+  },
+
+  noisepollution: {
+    label:'Polusi Suara & Kesehatan',
+    tools:['soundbarrier','plant','monitor','educate','clean'],
+    trashIcons:['📢','🔊','🛞','📦','🧴'],
+    spawnRate:5,
+    bgDraw:'noisepollution',
+    eduFacts:[
+      {icon:'🔊',text:'Paparan suara bising di atas 85 desibel secara terus-menerus, misalnya dari lalu lintas padat atau industri, dapat menyebabkan kerusakan permanen pada sel-sel rambut di telinga bagian dalam, yang berujung pada gangguan pendengaran yang tidak dapat disembuhkan.'},
+      {icon:'❤️',text:'Studi kesehatan masyarakat menunjukkan bahwa tinggal di lingkungan dengan tingkat kebisingan tinggi dalam jangka panjang berkaitan dengan peningkatan risiko hipertensi dan penyakit jantung koroner, karena stres kronis akibat suara bising memicu pelepasan hormon stres yang berlebihan.'},
+      {icon:'😴',text:'Polusi suara di malam hari, terutama dari lalu lintas dan area industri di dekat permukiman, dapat mengganggu kualitas tidur secara signifikan; tidur yang terganggu secara kronis berkontribusi pada penurunan fungsi kognitif, gangguan mood, dan melemahnya sistem imun tubuh.'},
+      {icon:'🐬',text:'Polusi suara bawah laut akibat lalu lintas kapal dan eksplorasi minyak dapat mengganggu sistem navigasi dan komunikasi paus serta lumba-lumba yang sangat bergantung pada gelombang suara (ekolokasi), kadang menyebabkan mereka terdampar atau kehilangan arah secara massal.'},
+      {icon:'🌳',text:'Penanaman pohon dan semak yang rapat di sepanjang jalan raya dapat berfungsi sebagai penghalang suara alami yang mampu mengurangi tingkat kebisingan hingga 5-10 desibel, sekaligus memberikan manfaat tambahan berupa udara yang lebih bersih dan suhu lingkungan yang lebih sejuk.'},
+    ]
+  },
+
+  zoonotic: {
+    label:'Penyakit Zoonosis',
+    tools:['monitor','clean','vaccinate','habitat','educate'],
+    trashIcons:['🧫','🦴','📦','🧴','🥡'],
+    spawnRate:5,
+    bgDraw:'zoonotic',
+    eduFacts:[
+      {icon:'🦇',text:'Sekitar 60-75% penyakit infeksi baru yang muncul pada manusia berasal dari hewan (zoonosis), termasuk penyakit-penyakit besar seperti flu burung, SARS, dan berbagai jenis virus corona, yang sering kali muncul akibat perubahan habitat alami dan kontak yang semakin dekat antara manusia dan satwa liar.'},
+      {icon:'🌳',text:'Kerusakan hutan dan fragmentasi habitat memaksa satwa liar hidup lebih berdekatan dengan permukiman manusia dan hewan ternak, menciptakan peluang lebih besar bagi patogen untuk "melompat" dari satwa liar ke manusia melalui kontak langsung, gigitan vektor, atau konsumsi daging liar.'},
+      {icon:'🐄',text:'Peternakan intensif dengan kepadatan hewan yang sangat tinggi dapat menjadi tempat ideal bagi mutasi dan penyebaran cepat patogen baru di antara hewan ternak, yang kemudian berpotensi menular ke pekerja peternakan dan masyarakat sekitar jika biosekuriti tidak diterapkan dengan baik.'},
+      {icon:'💉',text:'Pendekatan kesehatan "One Health" yang mengintegrasikan kesehatan manusia, hewan, dan lingkungan secara bersamaan terbukti lebih efektif dalam mendeteksi dan mencegah wabah zoonosis sejak dini, dibandingkan pendekatan yang hanya berfokus pada satu sisi saja.'},
+      {icon:'🦟',text:'Perubahan iklim dan pola curah hujan yang tidak menentu memengaruhi distribusi hewan pembawa penyakit (reservoir) dan vektor seperti kutu dan nyamuk, sehingga wilayah yang sebelumnya bebas dari penyakit zoonosis tertentu kini berisiko mengalami kasus baru akibat pergeseran ekosistem.'},
+    ]
+  },
+
+  microplastic: {
+    label:'Mikroplastik & Kesehatan',
+    tools:['filterwater','netclean','clean','recycle','educate'],
+    trashIcons:['🥤','🛍️','🧴','🪥','🧪'],
+    spawnRate:6,
+    bgDraw:'microplastic',
+    eduFacts:[
+      {icon:'🔬',text:'Mikroplastik, yaitu partikel plastik berukuran kurang dari 5 milimeter, kini ditemukan hampir di semua tempat: air minum kemasan, garam laut, ikan, bahkan udara yang kita hirup; penelitian terbaru juga menemukan partikel mikroplastik dalam darah dan jaringan organ manusia.'},
+      {icon:'🍽️',text:'Penggunaan wadah plastik sekali pakai untuk makanan panas atau berlemak dapat mempercepat pelepasan partikel mikroplastik dan zat kimia seperti BPA ke dalam makanan, yang dikaitkan dengan gangguan hormon, masalah kesuburan, dan peningkatan risiko penyakit metabolik jika terpapar dalam jangka panjang.'},
+      {icon:'🐟',text:'Ikan dan hewan laut kecil sering keliru memakan partikel mikroplastik karena ukurannya menyerupai plankton, dan partikel ini kemudian berpindah naik melalui rantai makanan (biomagnifikasi) hingga akhirnya dikonsumsi manusia melalui makanan laut sehari-hari.'},
+      {icon:'🧵',text:'Pencucian pakaian berbahan sintetis seperti poliester dapat melepaskan ribuan serat mikroplastik ke saluran air setiap kali dicuci; serat-serat halus ini sering kali terlalu kecil untuk disaring oleh instalasi pengolahan air limbah konvensional dan akhirnya mengalir ke sungai serta lautan.'},
+      {icon:'♻️',text:'Mengurangi penggunaan plastik sekali pakai, memilih produk dengan kemasan dapat didaur ulang, dan mendukung regulasi pembatasan mikroplastik dalam produk kosmetik (seperti scrub wajah) adalah langkah nyata yang dapat memutus siklus pencemaran mikroplastik pada sumbernya.'},
+    ]
+  }
+};
+
+// ═══════════════════════════════════════════════
+//  TOOL DEFINITIONS
+// ═══════════════════════════════════════════════
+const TOOLS = {
+  tree:     {label:'🌲 Tanam Pohon',   pts:15, msg:'🌲 Pohon ditanam! Menyerap CO₂ dan menghasilkan oksigen.', color:'#4CAF50'},
+  water:    {label:'💧 Siram',          pts:8,  msg:'💧 Tanaman disiram! Ekosistem tetap segar.', color:'#1976D2'},
+  clean:    {label:'🧹 Bersihkan',      pts:20, msg:'🧹 Sampah dibersihkan! Alam semakin sehat.', color:'#FF6F00'},
+  recycle:  {label:'♻️ Daur Ulang',    pts:25, msg:'♻️ Didaur ulang! Hemat energi, kurangi limbah.', color:'#43A047'},
+  solar:    {label:'☀️ Panel Surya',    pts:30, msg:'☀️ Panel surya dipasang! Energi bersih masa depan.', color:'#FFD600'},
+  fertilize:{label:'🌿 Pupuk',          pts:12, msg:'🌿 Pupuk organik disebarkan! Tanah makin subur.', color:'#8BC34A'},
+  netclean: {label:'🥅 Jaring Sampah', pts:22, msg:'🥅 Sampah laut dijaring! Biota laut terlindungi.', color:'#039BE5'},
+  coral:    {label:'🪸 Terumbu Karang', pts:35, msg:'🪸 Terumbu karang dipulihkan! Ekosistem laut sehat.', color:'#F06292'},
+  dive:     {label:'🤿 Selam Bersih',  pts:28, msg:'🤿 Penyelaman bersih berhasil! Dasar laut kembali jernih.', color:'#0288D1'},
+  plant:    {label:'🌸 Tanam Bunga',   pts:14, msg:'🌸 Bunga ditanam! Membantu penyerbukan alami.', color:'#E91E63'},
+  bike:     {label:'🚲 Bersepeda',     pts:18, msg:'🚲 Pilih sepeda! Nol emisi karbon untuk kota hijau.', color:'#FF9800'},
+  shade:    {label:'⛺ Naungan',        pts:16, msg:'⛺ Naungan dipasang! Mengurangi penguapan tanah.', color:'#795548'},
+  seed:     {label:'🌱 Tanam Benih',   pts:10, msg:'🌱 Benih ditanam! Awal dari kehidupan baru.', color:'#66BB6A'},
+  barrier:  {label:'🪨 Penahan Pasir', pts:20, msg:'🪨 Penahan pasir dipasang! Mencegah perluasan gurun.', color:'#A1887F'},
+  compost:  {label:'🍂 Kompos',        pts:12, msg:'🍂 Kompos ditambahkan! Nutrisi tanah meningkat.', color:'#6D4C41'},
+  fence:    {label:'🪵 Pagar',         pts:10, msg:'🪵 Pagar pelindung dipasang! Lahan terjaga aman.', color:'#8D6E63'},
+  trail:    {label:'🥾 Jalur Hijau',   pts:16, msg:'🥾 Jalur eco-friendly dibuat! Wisata lestari.', color:'#546E7A'},
+  snow:     {label:'❄️ Jaga Salju',    pts:20, msg:'❄️ Area salju dilindungi! Gletser terjaga.', color:'#80DEEA'},
+  ice:      {label:'🧊 Lindungi Es',   pts:22, msg:'🧊 Es Arktik terlindungi! Habitat beruang kutub aman.', color:'#B3E5FC'},
+  temp:     {label:'🌡️ Pantau Suhu',  pts:15, msg:'🌡️ Suhu dipantau! Data lingkungan terkumpul.', color:'#EF9A9A'},
+  monitor:  {label:'📡 Monitor',       pts:18, msg:'📡 Sistem pemantauan aktif! Perubahan iklim terpantau.', color:'#CE93D8'},
+
+  // Tools baru: Makanan, Kesehatan & Penyakit Berbasis Lingkungan
+  washfood:    {label:'🧼 Cuci Bahan Makanan', pts:14, msg:'🧼 Bahan makanan dicuci bersih! Risiko bakteri dan residu pestisida berkurang.', color:'#4FC3F7'},
+  coldchain:   {label:'❄️ Jaga Rantai Dingin', pts:20, msg:'❄️ Rantai dingin terjaga! Pertumbuhan bakteri pada makanan dapat dihambat.', color:'#29B6F6'},
+  inspect:     {label:'🔍 Periksa Kualitas',   pts:16, msg:'🔍 Kualitas pangan diperiksa! Produk tidak aman terdeteksi sejak dini.', color:'#FF7043'},
+  harvest:     {label:'🌽 Panen Sehat',         pts:14, msg:'🌽 Panen sehat dikumpulkan! Sumber gizi keluarga terjaga.', color:'#9CCC65'},
+  educate:     {label:'📢 Edukasi Warga',       pts:18, msg:'📢 Edukasi kesehatan diberikan! Masyarakat lebih sadar akan risiko lingkungan.', color:'#7E57C2'},
+  filter:      {label:'🌀 Filter Udara',        pts:24, msg:'🌀 Filter udara dipasang! Partikel berbahaya tersaring dari udara yang dihirup warga.', color:'#26A69A'},
+  filterwater: {label:'🚰 Saring Air',          pts:22, msg:'🚰 Air disaring! Patogen dan zat pencemar berkurang dari air yang dikonsumsi.', color:'#0288D1'},
+  wash:        {label:'🧴 Sanitasi Tangan',     pts:10, msg:'🧴 Sanitasi tangan dilakukan! Penularan penyakit menular terputus.', color:'#81D4FA'},
+  pipe:        {label:'🔧 Perbaiki Pipa',       pts:20, msg:'🔧 Pipa air diperbaiki! Kebocoran dan kontaminasi air bersih dicegah.', color:'#78909C'},
+  fogging:     {label:'🌫️ Fogging',            pts:18, msg:'🌫️ Fogging dilakukan! Nyamuk pembawa penyakit berkurang di area ini.', color:'#90A4AE'},
+  drain:       {label:'🪣 Kuras Genangan',      pts:16, msg:'🪣 Genangan air dikuras! Tempat berkembang biak nyamuk DBD dimusnahkan.', color:'#4DB6AC'},
+  hazsuit:     {label:'🦺 Tangani Limbah B3',   pts:30, msg:'🦺 Limbah B3 ditangani dengan aman! Pencemaran tanah dan air dicegah.', color:'#F4511E'},
+  cooling:     {label:'🌬️ Pasang Pendingin',   pts:20, msg:'🌬️ Area pendingin disiapkan! Risiko heat stroke saat gelombang panas menurun.', color:'#4DD0E1'},
+  organic:     {label:'🥗 Tanam Organik',       pts:16, msg:'🥗 Tanaman organik ditanam tanpa pestisida kimia! Lebah dan penyerbuk alami terlindungi.', color:'#7CB342'},
+  soundbarrier:{label:'🌳 Pasang Peredam Suara', pts:18, msg:'🌳 Peredam suara alami dipasang! Kebisingan berkurang, kualitas tidur warga membaik.', color:'#558B2F'},
+  vaccinate:   {label:'💉 Vaksinasi Hewan',     pts:25, msg:'💉 Hewan divaksinasi! Penyebaran penyakit zoonosis dari hewan ke manusia dicegah.', color:'#EC407A'},
+  habitat:     {label:'🏡 Jaga Jarak Habitat',  pts:20, msg:'🏡 Habitat satwa liar dijaga jaraknya! Risiko penularan penyakit zoonosis menurun.', color:'#8D6E63'},
+};
+
+// ═══════════════════════════════════════════════
+//  GAME MODES
+// ═══════════════════════════════════════════════
+let gameModes = [
+  {id:'forest',  name:'Hutan Tropis',       icon:'🌲', desc:'Tanam pohon dan selamatkan satwa dari deforestasi.',              diff:'easy', cat:'forest',   sky:'#87CEEB', ground:'#4CAF50', custom:false},
+  {id:'ocean',   name:'Penjaga Laut',        icon:'🌊', desc:'Bersihkan plastik dari lautan dan lindungi biota laut.',          diff:'med',  cat:'ocean',    sky:'#B3E5FC', ground:'#1565C0', custom:false},
+  {id:'city',    name:'Kota Hijau',           icon:'🏙️', desc:'Ubah kota kotor menjadi kota berkelanjutan dengan energi hijau.', diff:'med',  cat:'city',     sky:'#CFD8DC', ground:'#546E7A', custom:false},
+  {id:'desert',  name:'Penghijauan Gurun',   icon:'🌵', desc:'Tanam pohon di gurun sebelum badai pasir tiba.',                  diff:'hard', cat:'desert',   sky:'#FFE082', ground:'#E65100', custom:false},
+  {id:'farm',    name:'Pertanian Organik',   icon:'🌾', desc:'Kelola lahan tanpa pestisida dan jaga keseimbangan alam.',        diff:'easy', cat:'farm',     sky:'#E3F2FD', ground:'#33691E', custom:false},
+  {id:'mountain',name:'Jaga Pegunungan',     icon:'🏔️', desc:'Lestarikan hutan pegunungan dan jaga sumber air bersih.',        diff:'med',  cat:'mountain', sky:'#ECEFF1', ground:'#4E342E', custom:false},
+  {id:'wetland', name:'Lahan Basah',          icon:'🦆', desc:'Lindungi rawa dan habitat burung migran dari pencemaran.',        diff:'med',  cat:'wetland',  sky:'#B2EBF2', ground:'#2E7D32', custom:false},
+  {id:'arctic',  name:'Pahlawan Arktik',     icon:'🧊', desc:'Selamatkan es Arktik dan lindungi habitat beruang kutub.',       diff:'hard', cat:'arctic',   sky:'#E1F5FE', ground:'#B3E5FC', custom:false},
+
+  // 10 mode baru: Makanan, Kesehatan & Penyakit Berbasis Lingkungan
+  {id:'foodsafety',     name:'Dapur Sehat & Aman',         icon:'🍱', desc:'Jaga keamanan pangan dari kontaminasi bakteri hingga residu pestisida.',        diff:'easy', cat:'foodsafety',     sky:'#FFF3E0', ground:'#8D6E63', custom:false},
+  {id:'nutrition',      name:'Gizi Seimbang Keluarga',     icon:'🥗', desc:'Bantu keluarga memilih makanan sehat dan menghindari gula, garam berlebih.',    diff:'easy', cat:'nutrition',      sky:'#F1F8E9', ground:'#7CB342', custom:false},
+  {id:'airquality',     name:'Udara Bersih Kota',          icon:'🌬️', desc:'Lawan polusi udara penyebab asma dan penyakit pernapasan di perkotaan.',       diff:'med',  cat:'airquality',     sky:'#CFD8DC', ground:'#607D8B', custom:false},
+  {id:'watersanitation',name:'Air Bersih untuk Semua',     icon:'🚰', desc:'Sediakan air bersih dan sanitasi layak untuk mencegah penyakit diare.',        diff:'med',  cat:'watersanitation',sky:'#E1F5FE', ground:'#0288D1', custom:false},
+  {id:'vectorborne',    name:'Lawan Demam Berdarah',       icon:'🦟', desc:'Berantas jentik nyamuk dan cegah penularan malaria serta DBD.',               diff:'med',  cat:'vectorborne',    sky:'#FFF8E1', ground:'#558B2F', custom:false},
+  {id:'toxicwaste',     name:'Aman dari Limbah B3',        icon:'☣️', desc:'Kelola limbah berbahaya & beracun agar tidak meracuni tanah dan air.',         diff:'hard', cat:'toxicwaste',     sky:'#ECEFF1', ground:'#455A64', custom:false},
+  {id:'climatehealth',  name:'Iklim & Kesehatan Warga',    icon:'🌡️', desc:'Lindungi warga dari gelombang panas dan dampak kesehatan krisis iklim.',       diff:'hard', cat:'climatehealth',  sky:'#FFEBEE', ground:'#EF5350', custom:false},
+  {id:'pesticide',      name:'Pertanian Bebas Racun',      icon:'🐝', desc:'Jaga petani & lebah dari bahaya pestisida kimia berlebihan.',                 diff:'med',  cat:'pesticide',      sky:'#F9FBE7', ground:'#9E9D24', custom:false},
+  {id:'noisepollution', name:'Kota Tenang & Sehat',        icon:'🔊', desc:'Redam kebisingan kota yang mengganggu tidur dan jantung warga.',              diff:'easy', cat:'noisepollution', sky:'#E8EAF6', ground:'#5C6BC0', custom:false},
+  {id:'zoonotic',       name:'Cegah Penyakit dari Hewan',  icon:'🦇', desc:'Putus rantai penularan penyakit zoonosis dari satwa liar ke manusia.',         diff:'hard', cat:'zoonotic',       sky:'#EFEBE9', ground:'#6D4C41', custom:false},
+  {id:'microplastic',   name:'Bebas Mikroplastik',         icon:'🔬', desc:'Hentikan mikroplastik mencemari makanan, air, dan tubuh manusia.',            diff:'med',  cat:'microplastic',   sky:'#E0F7FA', ground:'#00838F', custom:false},
+];
+
+let activeMode = gameModes[0];
+
+// ═══════════════════════════════════════════════
+//  AUDIO ENGINE (Web Audio API)
+// ═══════════════════════════════════════════════
+function getAudioCtx(){
+  if(!audioCtx) audioCtx=new(window.AudioContext||window.webkitAudioContext)();
+  return audioCtx;
+}
+function playTone(freq,type='sine',dur=0.15,vol=0.2,delay=0){
+  if(!soundEnabled) return;
+  try{
+    const ac=getAudioCtx();
+    const o=ac.createOscillator();
+    const g=ac.createGain();
+    o.connect(g); g.connect(ac.destination);
+    o.type=type; o.frequency.value=freq;
+    g.gain.setValueAtTime(0,ac.currentTime+delay);
+    g.gain.linearRampToValueAtTime(vol,ac.currentTime+delay+0.01);
+    g.gain.exponentialRampToValueAtTime(0.001,ac.currentTime+delay+dur);
+    o.start(ac.currentTime+delay);
+    o.stop(ac.currentTime+delay+dur+0.05);
+  }catch(e){}
+}
+function soundTree(){ playTone(330,'sine',0.1); setTimeout(()=>playTone(440,'sine',0.15),100); setTimeout(()=>playTone(550,'sine',0.2),200); }
+function soundClean(){ playTone(600,'square',0.08,0.15); setTimeout(()=>playTone(800,'square',0.08,0.15),80); }
+function soundRecycle(){ [0,80,160].forEach((d,i)=>playTone(400+i*120,'triangle',0.1,0.18,d/1000)); }
+function soundSolar(){ playTone(880,'sine',0.2,0.18); setTimeout(()=>playTone(1100,'sine',0.2,0.18),150); }
+function soundWater(){ playTone(300,'sine',0.08,0.12); setTimeout(()=>playTone(250,'sine',0.12,0.12),100); }
+function soundCombo(){ playTone(660,'sine',0.05,0.2); setTimeout(()=>playTone(880,'sine',0.05,0.2),60); setTimeout(()=>playTone(1100,'sine',0.1,0.2),120); }
+function soundEnd(win){ if(win){[0,100,200,300].forEach((d,i)=>playTone(440+i*110,'sine',0.3,0.2,d/1000));}else{playTone(220,'sawtooth',0.5,0.2);} }
+function soundTick(){ playTone(800,'square',0.04,0.08); }
+function soundStart(){ [0,90,180].forEach((d,i)=>playTone(523+i*131,'sine',0.18,0.2,d/1000)); }
+function soundEdu(){ playTone(740,'sine',0.12,0.15); setTimeout(()=>playTone(988,'sine',0.18,0.15),110); }
+
+const toolSounds={tree:soundTree,water:soundWater,clean:soundClean,recycle:soundRecycle,solar:soundSolar,fertilize:soundWater,netclean:soundClean,coral:soundRecycle,dive:soundWater,plant:soundTree,bike:soundCombo,shade:soundClean,seed:soundTree,barrier:soundClean,compost:soundWater,fence:soundClean,trail:soundCombo,snow:soundWater,ice:soundWater,temp:soundCombo,monitor:soundCombo,
+washfood:soundWater,coldchain:soundWater,inspect:soundCombo,harvest:soundTree,educate:soundCombo,filter:soundSolar,filterwater:soundWater,wash:soundWater,pipe:soundClean,fogging:soundClean,drain:soundWater,hazsuit:soundRecycle,cooling:soundWater,organic:soundTree,soundbarrier:soundTree,vaccinate:soundRecycle,habitat:soundCombo};
+
+// ═══════════════════════════════════════════════
+//  ADMIN
+// ═══════════════════════════════════════════════
+// Akses admin TERSEMBUNYI dari tampilan depan:
+// 1) Klik logo "Eco Hero" 5x berturut-turut dalam 2 detik
+// 2) Atau shortcut keyboard Ctrl+Alt+A
+let logoClickCount=0, logoClickTimer=null;
+document.getElementById('nav-logo-trigger').addEventListener('click',()=>{
+  logoClickCount++;
+  clearTimeout(logoClickTimer);
+  logoClickTimer=setTimeout(()=>{ logoClickCount=0; },2000);
+  if(logoClickCount>=5){ logoClickCount=0; openAdminModal(); }
+});
+document.addEventListener('keydown',(e)=>{
+  if(e.ctrlKey&&e.altKey&&(e.key==='a'||e.key==='A')){ e.preventDefault(); openAdminModal(); }
+});
+
+function openAdminModal(){ document.getElementById('admin-modal').classList.add('show'); document.getElementById('am-pw').focus(); document.getElementById('am-err').style.display='none'; document.getElementById('am-pw').value=''; }
+function closeAdminModal(){ document.getElementById('admin-modal').classList.remove('show'); }
+function checkAdmin(){
+  const pw=document.getElementById('am-pw').value;
+  if(pw===ADMIN_PASSWORD){ adminLoggedIn=true; closeAdminModal(); document.getElementById('admin-panel').style.display='block'; document.getElementById('games').scrollIntoView({behavior:'smooth'}); showToast('✅ Login admin berhasil!'); }
+  else{ document.getElementById('am-err').style.display='block'; document.getElementById('am-pw').value=''; document.getElementById('am-pw').focus(); }
+}
+function closeAdmin(){ document.getElementById('admin-panel').style.display='none'; }
+
+// ═══════════════════════════════════════════════
+//  EMOJI PICKER
+// ═══════════════════════════════════════════════
+function setupEmojiPicker(){
+  const c=document.getElementById('epk');
+  const emojis=[...c.textContent.trim()];
+  c.innerHTML='';
+  emojis.forEach(em=>{
+    const b=document.createElement('span');
+    b.className='eo'+(em===selectedEmoji?' sel':'');
+    b.textContent=em;
+    b.onclick=()=>{ document.querySelectorAll('.eo').forEach(x=>x.classList.remove('sel')); b.classList.add('sel'); selectedEmoji=em; };
+    c.appendChild(b);
+  });
+}
+
+// ═══════════════════════════════════════════════
+//  ADD CUSTOM GAME
+// ═══════════════════════════════════════════════
+function addCustomGame(){
+  const name=document.getElementById('n-name').value.trim();
+  const cat=document.getElementById('n-cat').value;
+  const diff=document.getElementById('n-diff').value;
+  const sky=document.getElementById('n-sky').value;
+  const ground=document.getElementById('n-gnd').value;
+  const desc=document.getElementById('n-desc').value.trim();
+  if(!name){ showToast('⚠️ Masukkan nama mode game!'); return; }
+  const id='custom_'+Date.now();
+  gameModes.push({id,name,icon:selectedEmoji,desc:desc||'Mode game kustom lingkungan.',diff,cat,sky,ground,custom:true});
+  renderGameCards();
+  document.getElementById('n-name').value='';
+  document.getElementById('n-desc').value='';
+  showToast('✅ Mode "'+name+'" ditambahkan! Aksi otomatis disesuaikan kategori '+cat+'.');
+  // Auto-scroll to new card
+  setTimeout(()=>{
+    const cards=document.querySelectorAll('.gc');
+    cards[cards.length-1].scrollIntoView({behavior:'smooth',block:'center'});
+  },200);
+}
+
+// ═══════════════════════════════════════════════
+//  RENDER GAME CARDS
+// ═══════════════════════════════════════════════
+function renderGameCards(){
+  const grid=document.getElementById('game-grid');
+  grid.innerHTML='';
+  gameModes.forEach(m=>{
+    const cat=CATEGORIES[m.cat]||CATEGORIES.forest;
+    const diffLabel={easy:'Mudah',med:'Sedang',hard:'Sulit'}[m.diff];
+    const el=document.createElement('div');
+    el.className='gc'+(m.id===activeMode.id?' active':'');
+    el.innerHTML=`
+      <div class="gc-thumb" style="background:${m.sky}33">${m.icon}</div>
+      <div class="gc-info">
+        <h3>${m.name}</h3>
+        <p>${m.desc}</p>
+        <span class="gc-badge b-${m.diff}">${diffLabel}</span>
+        <span class="gc-badge" style="background:#E3F2FD;color:#1565C0;margin-left:4px">${cat.label}</span>
+        ${m.custom?'<span class="gc-badge b-custom">Kustom</span>':''}
+      </div>
+      ${m.custom&&adminLoggedIn?`<button class="gc-del" onclick="deleteMode('${m.id}',event)">🗑️ Hapus</button>`:''}
+    `;
+    el.addEventListener('click',()=>switchMode(m));
+    grid.appendChild(el);
+  });
+}
+
+function deleteMode(id,e){
+  e.stopPropagation();
+  gameModes=gameModes.filter(m=>m.id!==id);
+  if(activeMode.id===id) switchMode(gameModes[0]);
+  else renderGameCards();
+  showToast('Mode dihapus.');
+}
+
+// ═══════════════════════════════════════════════
+//  SWITCH MODE
+// ═══════════════════════════════════════════════
+function switchMode(m){
+  activeMode=m;
+  renderGameCards();
+  const cat=CATEGORIES[m.cat]||CATEGORIES.forest;
+  document.getElementById('mode-title').textContent=m.icon+' '+m.name;
+  document.getElementById('mode-diff').textContent={easy:'Mudah',med:'Sedang',hard:'Sulit'}[m.diff];
+  document.getElementById('mode-cat').textContent='Kategori: '+cat.label;
+  buildToolbar(cat.tools);
+  resetGame();
+  document.getElementById('play').scrollIntoView({behavior:'smooth'});
+  showToast('Mode: '+m.name+' | Aksi tersedia: '+cat.tools.length);
+}
+
+// ═══════════════════════════════════════════════
+//  BUILD TOOLBAR (dynamic per category)
+// ═══════════════════════════════════════════════
+function buildToolbar(toolIds){
+  const bar=document.getElementById('toolbar');
+  bar.innerHTML='';
+  toolIds.forEach((tid,i)=>{
+    const t=TOOLS[tid];
+    if(!t) return;
+    const btn=document.createElement('button');
+    btn.className='tbtn'+(i===0?' active':'');
+    btn.dataset.tool=tid;
+    btn.textContent=t.label+' (+'+t.pts+')';
+    btn.onclick=()=>{
+      document.querySelectorAll('.tbtn[data-tool]').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      currentTool=tid;
+    };
+    bar.appendChild(btn);
+  });
+  // Reset btn
+  const rb=document.createElement('button');
+  rb.className='tbtn dng';
+  rb.textContent='↺ Reset';
+  rb.onclick=()=>{ resetGame(); showToast('Game direset!'); };
+  bar.appendChild(rb);
+  // Set first tool active
+  currentTool=toolIds[0];
+}
+
+// ═══════════════════════════════════════════════
+//  GAME RESET / SPAWN
+// ═══════════════════════════════════════════════
+function resetGame(){
+  score=0; treeCount=0; trashCleaned=0; cleanPct=100;
+  combo=1; maxCombo=1; lastActionTime=0;
+  objects=[]; particles=[];
+  initClouds(); initBirds();
+  timeLeft=300; clearInterval(timerInterval); timerRunning=false;
+  clearEduPopups();
+  const cat=CATEGORIES[activeMode.cat]||CATEGORIES.forest;
+  spawnTrash(cat);
+  updateHUD(); updateClean();
+  document.getElementById('gmsg').textContent='🌍 Klik di area game untuk mulai menjaga '+cat.label+'!';
+  document.getElementById('end-modal').classList.remove('show');
+}
+
+function initClouds(){
+  clouds=[{x:80,y:38,s:.18},{x:300,y:25,s:.13},{x:560,y:48,s:.16},{x:780,y:32,s:.14},{x:950,y:55,s:.11}];
+}
+function initBirds(){
+  birds=[{x:200,y:78,s:.45},{x:550,y:62,s:.35},{x:870,y:88,s:.4}];
+}
+
+function spawnTrash(cat){
+  trashItems=[];
+  const count={easy:4,med:6,hard:9}[activeMode.diff];
+  const icons=cat.trashIcons;
+  for(let i=0;i<count;i++){
+    trashItems.push({x:70+Math.random()*(W-140),y:260+Math.random()*130,icon:icons[i%icons.length],opacity:1,bobOff:Math.random()*Math.PI*2});
+  }
+}
+
+// ═══════════════════════════════════════════════
+//  TIMER
+// ═══════════════════════════════════════════════
+function startTimer(){
+  if(timerRunning) return;
+  timerRunning=true;
+  soundStart();
+  showToast('🎮 Permainan dimulai! Durasi 5 menit.');
+  scheduleEduPopups();
+  timerInterval=setInterval(()=>{
+    timeLeft=Math.max(0,timeLeft-1);
+    if(timeLeft<=30) soundTick();
+    updateHUD();
+    if(timeLeft===0){ clearInterval(timerInterval); timerRunning=false; endGame(); }
+  },1000);
+}
+
+// ═══════════════════════════════════════════════
+//  IN-GAME EDUCATION POPUPS
+//  Muncul beberapa kali sepanjang durasi 5 menit,
+//  menampilkan fakta sesuai kategori game yang aktif.
+// ═══════════════════════════════════════════════
+let eduTimers=[];
+function clearEduPopups(){ eduTimers.forEach(t=>clearTimeout(t)); eduTimers=[]; document.getElementById('edu-popup').classList.remove('show'); }
+function scheduleEduPopups(){
+  clearEduPopups();
+  const cat=CATEGORIES[activeMode.cat]||CATEGORIES.forest;
+  const facts=cat.eduFacts;
+  // Tampilkan fakta edukasi di menit ke-1,2,3,4 (detik 240,180,120,60 tersisa) agar pemain belajar sambil bermain sebelum game berakhir di menit ke-5
+  const scheduleSeconds=[5,60,120,180,240]; // detik sejak mulai
+  scheduleSeconds.forEach((sec,idx)=>{
+    const f=facts[idx%facts.length];
+    const tm=setTimeout(()=>showEduPopup(f),sec*1000);
+    eduTimers.push(tm);
+  });
+}
+function showEduPopup(fact){
+  const pop=document.getElementById('edu-popup');
+  document.getElementById('ep-icon').textContent=fact.icon;
+  document.getElementById('ep-text').textContent=fact.text;
+  pop.classList.add('show');
+  soundEdu();
+  const hideT=setTimeout(()=>pop.classList.remove('show'),7000);
+  eduTimers.push(hideT);
+}
+
+// ═══════════════════════════════════════════════
+//  HUD UPDATE
+// ═══════════════════════════════════════════════
+function updateHUD(){
+  document.getElementById('h-score').textContent=score;
+  document.getElementById('h-trees').textContent=treeCount;
+  document.getElementById('h-trash').textContent=trashCleaned;
+  document.getElementById('h-combo').textContent='x'+combo;
+  const m=Math.floor(timeLeft/60),s=timeLeft%60;
+  document.getElementById('h-time').textContent=m+':'+(s<10?'0':'')+s;
+  const tc=document.getElementById('hud-time-card');
+  tc.classList.toggle('urgent',timeLeft<=30);
+}
+
+function updateClean(){
+  const cat=CATEGORIES[activeMode.cat]||CATEGORIES.forest;
+  const mx={easy:4,med:6,hard:9}[activeMode.diff];
+  cleanPct=Math.max(5,100-Math.round(trashItems.length*(90/Math.max(1,mx))));
+  const bar=document.getElementById('cbar');
+  bar.style.width=cleanPct+'%';
+  bar.style.background=cleanPct>65?'#43A047':cleanPct>35?'#FF9800':'#F44336';
+  document.getElementById('cbar-pct').textContent=cleanPct+'%';
+}
+
+function updateCombo(){
+  const now=Date.now();
+  if(now-lastActionTime<2500){ combo=Math.min(combo+1,8); if(combo>maxCombo){maxCombo=combo;soundCombo();} }
+  else combo=1;
+  lastActionTime=now;
+}
+
+// ═══════════════════════════════════════════════
+//  CANVAS CLICK
+// ═══════════════════════════════════════════════
+canvas.addEventListener('click',e=>{
+  const r=canvas.getBoundingClientRect();
+  const mx=(e.clientX-r.left)*(W/r.width);
+  const my=(e.clientY-r.top)*(H/r.height);
+  startTimer();
+  updateCombo();
+
+  const t=TOOLS[currentTool];
+  if(!t) return;
+  const pts=t.pts*combo;
+
+  // Actions that target trash
+  const trashTools=['clean','netclean','recycle','dive','washfood','inspect','filterwater','wash','pipe','fogging','drain','hazsuit'];
+  if(trashTools.includes(currentTool)){
+    let hit=false;
+    trashItems.forEach(tr=>{
+      if(Math.abs(tr.x-mx)<28&&Math.abs(tr.y-my)<28){
+        tr.opacity=0; hit=true; trashCleaned++; score+=pts;
+        cleanPct=Math.min(100,cleanPct+7);
+        spawnParticles(mx,my,t.color,12);
+        if(toolSounds[currentTool]) toolSounds[currentTool]();
+        showMsg(t.msg+(combo>1?' 🔥 COMBO x'+combo+'!':''));
+      }
+    });
+    trashItems=trashItems.filter(tr=>tr.opacity>0);
+    if(!hit){ showMsg('🔍 Klik tepat di sampah! Gunakan '+t.label); }
+  }
+  // Ground-based placement
+  else if(['tree','solar','shade','barrier','fence','monitor','seed','plant','fertilize','compost','coral','ice','organic','soundbarrier','habitat','harvest'].includes(currentTool)){
+    if(my>230){
+      objects.push({type:currentTool,x:mx,y:my,growT:0,born:animFrame});
+      if(['tree','plant','seed','coral','organic','soundbarrier','harvest'].includes(currentTool)) treeCount++;
+      score+=pts;
+      spawnParticles(mx,my-20,t.color,10);
+      if(toolSounds[currentTool]) toolSounds[currentTool]();
+      showMsg(t.msg+(combo>1?' 🔥 COMBO x'+combo+'!':''));
+      // Spawn new trash periodically
+      if(trashItems.length<2) respawnTrash();
+    } else showMsg('⬇️ Klik di area tanah/dasar untuk '+t.label);
+  }
+  // Area actions (anywhere)
+  else {
+    objects.push({type:currentTool,x:mx,y:my,born:animFrame});
+    score+=pts;
+    spawnParticles(mx,my,t.color,8);
+    if(toolSounds[currentTool]) toolSounds[currentTool]();
+    showMsg(t.msg+(combo>1?' 🔥 COMBO x'+combo+'!':''));
+  }
+
+  updateHUD(); updateClean();
+  updateGlobalStats();
+});
+
+function respawnTrash(){
+  const cat=CATEGORIES[activeMode.cat]||CATEGORIES.forest;
+  const cnt={easy:2,med:3,hard:4}[activeMode.diff];
+  for(let i=0;i<cnt;i++){
+    setTimeout(()=>{
+      trashItems.push({x:70+Math.random()*(W-140),y:260+Math.random()*130,icon:cat.trashIcons[Math.floor(Math.random()*cat.trashIcons.length)],opacity:1,bobOff:Math.random()*Math.PI*2});
+      updateClean();
+    },i*500);
+  }
+}
+
+function updateGlobalStats(){
+  gScore=score; gTrees=treeCount; gTrash=trashCleaned;
+  document.getElementById('gs-score').textContent=gScore;
+  document.getElementById('gs-trees').textContent=gTrees;
+  document.getElementById('gs-trash').textContent=gTrash;
+}
+
+// ═══════════════════════════════════════════════
+//  END GAME
+// ═══════════════════════════════════════════════
+function endGame(){
+  clearEduPopups();
+  gSess++; document.getElementById('gs-sess').textContent=gSess;
+  soundEnd(score>100);
+  const cat=CATEGORIES[activeMode.cat]||CATEGORIES.forest;
+  const pct=cleanPct;
+  let icon='🏆', title='Pahlawan Lingkungan!';
+  if(score<50){ icon='🌱'; title='Tetap Semangat Berjuang!'; }
+  else if(score<150){ icon='🌿'; title='Penjaga Lingkungan!'; }
+  else if(score<300){ icon='🌳'; title='Pahlawan Alam!'; }
+  else { icon='🏆'; title='Legenda Lingkungan!'; }
+
+  document.getElementById('em-icon').textContent=icon;
+  document.getElementById('em-title').textContent=title;
+  document.getElementById('em-score').textContent=score+' poin';
+  document.getElementById('em-trees').textContent=treeCount;
+  document.getElementById('em-trash').textContent=trashCleaned;
+  document.getElementById('em-combo').textContent=maxCombo;
+
+  // Education panel
+  const edu=document.getElementById('em-edu');
+  edu.innerHTML='<h4>📚 Yang Kamu Pelajari dari Mode '+activeMode.name+'</h4>';
+  cat.eduFacts.forEach(f=>{
+    const d=document.createElement('div');
+    d.className='em-edu-item';
+    d.innerHTML=`<span>${f.icon}</span><span>${f.text}</span>`;
+    edu.appendChild(d);
+  });
+  // Add score summary
+  const sum=document.createElement('div');
+  sum.style.cssText='margin-top:12px;padding:10px;background:#E8F5E9;border-radius:10px;font-size:.85rem;color:#2E7D32;font-weight:600';
+  sum.innerHTML=`✅ Kesehatan lingkungan akhir: ${pct}% | Combo terbaik: x${maxCombo}`;
+  edu.appendChild(sum);
+
+  document.getElementById('end-modal').classList.add('show');
+}
+
+function replayGame(){ document.getElementById('end-modal').classList.remove('show'); resetGame(); document.getElementById('play').scrollIntoView({behavior:'smooth'}); }
+function closeEndModal(){ document.getElementById('end-modal').classList.remove('show'); document.getElementById('games').scrollIntoView({behavior:'smooth'}); }
+
+// ═══════════════════════════════════════════════
+//  PARTICLES
+// ═══════════════════════════════════════════════
+function spawnParticles(x,y,col,n=10){
+  for(let i=0;i<n;i++) particles.push({x,y,vx:(Math.random()-.5)*5.5,vy:Math.random()*-5.5-1,r:2.5+Math.random()*3.5,color:col,life:50,maxLife:50});
+}
+
+// ═══════════════════════════════════════════════
+//  DRAW ENGINE
+// ═══════════════════════════════════════════════
+function drawBg(){
+  const m=activeMode;
+  const bg=m.cat;
+
+  // Sky
+  ctx.fillStyle=m.sky;
+  ctx.fillRect(0,0,W,H);
+
+  if(bg==='ocean'){
+    // Deep water bg
+    const wg=ctx.createLinearGradient(0,0,0,H);
+    wg.addColorStop(0,'#B3E5FC'); wg.addColorStop(.4,'#1565C0'); wg.addColorStop(1,'#0D47A1');
+    ctx.fillStyle=wg; ctx.fillRect(0,0,W,H);
+    // Waves
+    for(let row=0;row<5;row++){
+      ctx.strokeStyle=`rgba(255,255,255,${.08+row*.04})`; ctx.lineWidth=1.5; ctx.beginPath();
+      for(let x=0;x<=W;x+=3) ctx.lineTo(x,120+row*50+Math.sin(x*.02+animFrame*.03+row)*12);
+      ctx.stroke();
+    }
+  } else if(bg==='desert'){
+    const dg=ctx.createLinearGradient(0,0,0,H);
+    dg.addColorStop(0,m.sky); dg.addColorStop(.5,'#FFCC02'); dg.addColorStop(1,m.ground);
+    ctx.fillStyle=dg; ctx.fillRect(0,0,W,H);
+    // Sand dunes
+    ctx.fillStyle='rgba(255,160,0,.3)';
+    [[100,320,200,100],[400,340,250,80],[700,330,180,90]].forEach(([x,y,w,h])=>{
+      ctx.beginPath(); ctx.ellipse(x,y,w,h,0,Math.PI,0); ctx.fill();
+    });
+  } else if(bg==='arctic'){
+    const ag=ctx.createLinearGradient(0,0,0,H);
+    ag.addColorStop(0,'#E1F5FE'); ag.addColorStop(.5,'#B3E5FC'); ag.addColorStop(1,'#fff');
+    ctx.fillStyle=ag; ctx.fillRect(0,0,W,H);
+    // Ice chunks
+    ctx.fillStyle='rgba(255,255,255,.7)';
+    [[80,320,60,20],[250,350,80,15],[600,340,50,18],[800,330,70,22]].forEach(([x,y,w,h])=>{
+      ctx.beginPath(); ctx.roundRect(x,y,w,h,8); ctx.fill();
+    });
+  } else if(bg==='city'){
+    // Buildings background
+    ctx.fillStyle=m.sky; ctx.fillRect(0,0,W,H);
+    const bldgs=[[60,180,80,180],[160,200,70,160],[250,150,90,210],[380,190,75,170],[490,160,85,200],[620,175,70,185],[720,140,95,220],[850,185,75,175],[950,200,60,160]];
+    bldgs.forEach(([x,y,w,h])=>{
+      ctx.fillStyle='#90A4AE';
+      ctx.fillRect(x,y,w,h);
+      // Windows
+      ctx.fillStyle='rgba(255,255,150,.5)';
+      for(let wy=y+15;wy<y+h-15;wy+=25) for(let wx=x+10;wx<x+w-10;wx+=22) ctx.fillRect(wx,wy,12,14);
+    });
+  } else if(bg==='wetland'){
+    ctx.fillStyle=m.sky; ctx.fillRect(0,0,W,H);
+    // Water areas
+    ctx.fillStyle='rgba(21,101,192,.3)'; ctx.fillRect(0,280,W,H-280);
+    ctx.strokeStyle='rgba(100,200,255,.4)'; ctx.lineWidth=1.5;
+    for(let r=0;r<3;r++){
+      ctx.beginPath();
+      for(let x=0;x<=W;x+=3) ctx.lineTo(x,285+r*20+Math.sin(x*.03+animFrame*.04+r)*5);
+      ctx.stroke();
+    }
+  } else if(bg==='mountain'){
+    ctx.fillStyle=m.sky; ctx.fillRect(0,0,W,H);
+    // Mountains
+    const mts=[[0,350,200,350,150,150],[200,350,500,350,350,120],[400,350,750,350,575,100],[650,350,1000,350,825,130]];
+    mts.forEach(pts=>{
+      ctx.fillStyle='#5D4037'; ctx.beginPath();
+      ctx.moveTo(pts[0],pts[1]); ctx.lineTo(pts[2],pts[3]); ctx.lineTo(pts[4],pts[5]);
+      ctx.closePath(); ctx.fill();
+      // Snow caps
+      ctx.fillStyle='rgba(255,255,255,.9)';
+      const cx=pts[4],cy=pts[5];
+      ctx.beginPath(); ctx.moveTo(cx-25,cy+50); ctx.lineTo(cx+25,cy+50); ctx.lineTo(cx,cy); ctx.closePath(); ctx.fill();
+    });
+  }
+}
+
+function drawGround(){
+  const bg=activeMode.cat;
+  if(bg==='ocean'||bg==='wetland') return; // ground already handled
+  const gy=250;
+  // Main ground
+  ctx.fillStyle=activeMode.ground;
+  ctx.fillRect(0,gy,W,H-gy);
+  // Grass/surface line
+  ctx.fillStyle=bg==='desert'?'#E65100':bg==='arctic'?'#E1F5FE':bg==='city'?'#607D8B':'#388E3C';
+  ctx.beginPath();
+  for(let x=0;x<=W;x+=2) ctx.lineTo(x,gy+Math.sin(x*.05+animFrame*.008)*5);
+  ctx.lineTo(W,gy+14); ctx.lineTo(0,gy+14); ctx.closePath(); ctx.fill();
+}
+
+function drawSun(){
+  if(activeMode.cat==='ocean') return;
+  const sx=W-72,sy=55;
+  ctx.fillStyle='rgba(255,230,0,.15)'; ctx.beginPath(); ctx.arc(sx,sy,50,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle='#FFE566'; ctx.beginPath(); ctx.arc(sx,sy,22,0,Math.PI*2); ctx.fill();
+}
+
+function drawClouds(){
+  if(['ocean','arctic'].includes(activeMode.cat)) return;
+  clouds.forEach(c=>{
+    c.x+=c.s; if(c.x>W+140) c.x=-140;
+    ctx.fillStyle='rgba(255,255,255,.9)';
+    [[0,0,34],[32,0,28],[62,0,32],[-20,6,22],[78,6,22]].forEach(([dx,dy,r])=>{
+      ctx.beginPath(); ctx.arc(c.x+dx,c.y+dy,r,0,Math.PI*2); ctx.fill();
+    });
+  });
+}
+
+function drawBirds(){
+  if(activeMode.cat==='ocean') return;
+  birds.forEach(b=>{
+    b.x+=b.s; if(b.x>W+70){b.x=-70;b.y=50+Math.random()*90;}
+    const w=(animFrame%22<11)?1:-1;
+    ctx.strokeStyle='#333'; ctx.lineWidth=1.5; ctx.beginPath();
+    ctx.moveTo(b.x-9,b.y); ctx.quadraticCurveTo(b.x-4,b.y-7*w,b.x,b.y);
+    ctx.quadraticCurveTo(b.x+4,b.y-7*w,b.x+9,b.y); ctx.stroke();
+  });
+}
+
+// Ocean fish
+let fish=[{x:100,y:300,s:.8,d:1},{x:400,y:350,s:.6,d:-1},{x:700,y:320,s:.7,d:1}];
+function drawFish(){
+  if(activeMode.cat!=='ocean') return;
+  fish.forEach(f=>{
+    f.x+=f.s*f.d; if(f.x>W+50)f.x=-50; if(f.x<-50)f.x=W+50;
+    ctx.save(); ctx.translate(f.x,f.y+(Math.sin(animFrame*.05+f.x*.01)*8));
+    if(f.d<0) ctx.scale(-1,1);
+    ctx.fillStyle='#FF9800'; ctx.beginPath();
+    ctx.ellipse(0,0,18,9,0,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle='#F57F17'; ctx.beginPath();
+    ctx.moveTo(16,0); ctx.lineTo(26,-8); ctx.lineTo(26,8); ctx.closePath(); ctx.fill();
+    ctx.restore();
+  });
+}
+
+// Arctic aurora
+function drawAurora(){
+  if(activeMode.cat!=='arctic') return;
+  const t=animFrame*.01;
+  for(let i=0;i<3;i++){
+    ctx.strokeStyle=`rgba(${[100,150,80][i]},${[200,100,180][i]},${[100,255,150][i]},.15)`;
+    ctx.lineWidth=30; ctx.beginPath();
+    for(let x=0;x<W;x+=4) ctx.lineTo(x,80+Math.sin(x*.01+t+i)*(40+i*15)+i*30);
+    ctx.stroke();
+  }
+}
+
+// Draw placed objects
+function drawObjects(){
+  objects.forEach(o=>{
+    const age=(animFrame-o.born)/60;
+    if(o.type==='tree'||o.type==='plant'||o.type==='seed'||o.type==='organic'||o.type==='soundbarrier'||o.type==='harvest'){
+      if(o.growT<1) o.growT=Math.min(1,(o.growT||0)+.013);
+      drawTree(o.x,o.y,o.growT,o.type==='seed'?'seed':o.type==='harvest'?'plant':'tree');
+    } else if(o.type==='coral'){
+      if(o.growT<1) o.growT=Math.min(1,(o.growT||0)+.015);
+      drawCoral(o.x,o.y,o.growT);
+    } else if(o.type==='solar'){
+      if(o.growT<1) o.growT=Math.min(1,(o.growT||0)+.02);
+      drawSolar(o.x,o.y,o.growT);
+    } else if(o.type==='ice'){
+      drawIce(o.x,o.y);
+    } else if(['water','fertilize','compost','temp'].includes(o.type)){
+      ctx.globalAlpha=Math.max(0,1-age*.8);
+      ctx.fillStyle=TOOLS[o.type]?.color||'#1976D2';
+      for(let i=0;i<4;i++){ctx.beginPath();ctx.arc(o.x+(i-1.5)*10,o.y+Math.sin(animFrame*.12+i)*3,4,0,Math.PI*2);ctx.fill();}
+      ctx.globalAlpha=1; if(age>1.2) o.dead=true;
+    } else if(['recycle','netclean','monitor','bike','trail','barrier','fence','shade','dive','habitat'].includes(o.type)){
+      const emoji={recycle:'♻️',netclean:'🥅',monitor:'📡',bike:'🚲',trail:'🥾',barrier:'🪨',fence:'🪵',shade:'⛺',dive:'🤿',habitat:'🏡'}[o.type]||'✨';
+      ctx.globalAlpha=Math.max(0,1-age*.7);
+      ctx.font='26px sans-serif'; ctx.textAlign='center';
+      ctx.fillText(emoji,o.x,o.y-age*30);
+      ctx.globalAlpha=1; if(age>1.4) o.dead=true;
+    } else if(['washfood','coldchain','inspect','educate','filter','wash','pipe','fogging','drain','hazsuit','cooling','vaccinate'].includes(o.type)){
+      const emoji={washfood:'🧼',coldchain:'❄️',inspect:'🔍',educate:'📢',filter:'🌀',wash:'🧴',pipe:'🔧',fogging:'🌫️',drain:'🪣',hazsuit:'🦺',cooling:'🌬️',vaccinate:'💉'}[o.type]||'✨';
+      ctx.globalAlpha=Math.max(0,1-age*.7);
+      ctx.font='26px sans-serif'; ctx.textAlign='center';
+      ctx.fillText(emoji,o.x,o.y-age*30);
+      ctx.globalAlpha=1; if(age>1.4) o.dead=true;
+    } else {
+      ctx.globalAlpha=Math.max(0,1-age); ctx.font='22px sans-serif'; ctx.textAlign='center';
+      ctx.fillText('✨',o.x,o.y-age*20); ctx.globalAlpha=1; if(age>1) o.dead=true;
+    }
+  });
+  objects=objects.filter(o=>!o.dead);
+}
+
+function drawTree(x,y,s,type){
+  if(type==='seed'){
+    ctx.fillStyle='#8BC34A'; ctx.beginPath(); ctx.arc(x,y,8*s,0,Math.PI*2); ctx.fill(); return;
+  }
+  const h=type==='plant'?0.7:1;
+  ctx.fillStyle='#5D4037'; ctx.fillRect(x-4*s,y,8*s,22*s*h);
+  [[0,-1.2,18],[0,-2.5,14],[0,-3.5,11],[0,-4.3,8]].forEach(([dx,dy,r])=>{
+    ctx.fillStyle=s>=1?'#2E7D32':'#66BB6A';
+    ctx.beginPath(); ctx.arc(x+dx*s,y+dy*s*10*h,r*s,0,Math.PI*2); ctx.fill();
+  });
+}
+
+function drawCoral(x,y,s){
+  const cols=['#F06292','#FF8A65','#FFD54F'];
+  for(let i=0;i<5;i++){
+    ctx.fillStyle=cols[i%3];
+    ctx.beginPath(); ctx.arc(x+(i-2)*10*s,y-i*8*s,6*s,0,Math.PI*2); ctx.fill();
+    ctx.fillRect(x+(i-2)*10*s-3*s,y,6*s,i*8*s);
+  }
+}
+
+function drawSolar(x,y,s){
+  ctx.fillStyle='#1565C0'; ctx.fillRect(x-22*s,y-12*s,44*s,28*s);
+  ctx.strokeStyle='rgba(255,255,255,.4)'; ctx.lineWidth=1;
+  ctx.beginPath(); ctx.moveTo(x,y-12*s); ctx.lineTo(x,y+16*s); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(x-22*s,y+2*s); ctx.lineTo(x+22*s,y+2*s); ctx.stroke();
+  ctx.fillStyle='#607D8B'; ctx.fillRect(x-2*s,y+16*s,4*s,14*s);
+}
+
+function drawIce(x,y){
+  ctx.fillStyle='rgba(179,229,252,.7)'; ctx.strokeStyle='#B3E5FC'; ctx.lineWidth=1.5;
+  ctx.beginPath(); ctx.roundRect(x-25,y-10,50,20,6); ctx.fill(); ctx.stroke();
+}
+
+function drawTrash(){
+  const t=animFrame*.04;
+  ctx.font='20px sans-serif'; ctx.textAlign='center';
+  trashItems.forEach(tr=>{
+    const bob=activeMode.cat==='ocean'?Math.sin(t+tr.bobOff)*6:0;
+    ctx.globalAlpha=tr.opacity;
+    ctx.fillText(tr.icon,tr.x,tr.y+bob);
+    ctx.globalAlpha=1;
+  });
+}
+
+function drawParticles(){
+  particles.forEach(p=>{
+    ctx.globalAlpha=p.life/p.maxLife;
+    ctx.fillStyle=p.color;
+    ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2); ctx.fill();
+    p.x+=p.vx; p.y+=p.vy; p.vy+=.18; p.life--;
+    ctx.globalAlpha=1;
+  });
+  particles=particles.filter(p=>p.life>0);
+}
+
+function drawComboIndicator(){
+  if(combo>1){
+    ctx.fillStyle=`rgba(255,${150-combo*10},0,${.7-animFrame*.001%1*.3})`;
+    ctx.font=`bold ${14+combo*3}px sans-serif`; ctx.textAlign='center';
+    ctx.fillText('🔥 COMBO x'+combo,W-80,50);
+  }
+}
+
+// ═══════════════════════════════════════════════
+//  MAIN LOOP
+// ═══════════════════════════════════════════════
+function loop(){
+  ctx.clearRect(0,0,W,H);
+  drawBg();
+  drawAurora();
+  drawSun(); drawClouds(); drawBirds(); drawFish();
+  drawGround();
+  drawObjects(); drawTrash(); drawParticles();
+  drawComboIndicator();
+  animFrame++;
+  // Combo decay
+  if(Date.now()-lastActionTime>2500&&combo>1){ combo=1; updateHUD(); }
+  loopId=requestAnimationFrame(loop);
+}
+
+// ═══════════════════════════════════════════════
+//  UTILITY
+// ═══════════════════════════════════════════════
+// ═══════════════════════════════════════════════
+//  VOICE NARRATION (Text-to-Speech)
+//  Membacakan keterangan setiap aksi/klik, contoh:
+//  klik "Tanam Pohon" -> suara: "Pohon ditanam! Menyerap CO2 dan menghasilkan oksigen."
+// ═══════════════════════════════════════════════
+let voiceEnabled = true;
+let idVoice = null;
+function loadIdVoice(){
+  if(!('speechSynthesis' in window)) return;
+  const voices = speechSynthesis.getVoices();
+  idVoice = voices.find(v=>v.lang && v.lang.toLowerCase().startsWith('id')) || null;
+}
+if('speechSynthesis' in window){
+  loadIdVoice();
+  speechSynthesis.onvoiceschanged = loadIdVoice;
+}
+function speakMsg(text){
+  if(!soundEnabled || !voiceEnabled) return;
+  if(!('speechSynthesis' in window)) return;
+  // Bersihkan teks dari emoji & simbol sebelum dibacakan agar terdengar natural
+  const clean = text
+    .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{2190}-\u{21FF}\u{2B00}-\u{2BFF}]/gu,'')
+    .replace(/CO₂/g,'C O dua')
+    .replace(/🔥\s*COMBO\s*x\d+!?/gi,'')
+    .replace(/\s+/g,' ')
+    .trim();
+  if(!clean) return;
+  try{
+    speechSynthesis.cancel(); // hentikan narasi sebelumnya agar tidak menumpuk saat klik cepat
+    const utt = new SpeechSynthesisUtterance(clean);
+    utt.lang = 'id-ID';
+    if(idVoice) utt.voice = idVoice;
+    utt.rate = 1.05;
+    utt.pitch = 1;
+    utt.volume = 1;
+    speechSynthesis.speak(utt);
+  }catch(e){}
+}
+
+// ═══════════════════════════════════════════════
+//  UTILITY
+// ═══════════════════════════════════════════════
+function showMsg(m){ document.getElementById('gmsg').textContent=m; speakMsg(m); }
+function showToast(m){ const t=document.getElementById('toast'); t.textContent=m; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2800); }
+function scrollTo(id){ document.getElementById(id).scrollIntoView({behavior:'smooth'}); }
+
+// Sound toggle (mematikan suara nada SEKALIGUS narasi suara)
+document.getElementById('sound-toggle').addEventListener('click',function(){
+  soundEnabled=!soundEnabled;
+  if(!soundEnabled && 'speechSynthesis' in window) speechSynthesis.cancel();
+  this.textContent=soundEnabled?'🔊':'🔇';
+  showToast(soundEnabled?'Suara dinyalakan':'Suara dimatikan');
+});
+
+// ═══════════════════════════════════════════════
+//  INIT
+// ═══════════════════════════════════════════════
+setupEmojiPicker();
+buildToolbar(CATEGORIES[activeMode.cat].tools);
+renderGameCards();
+initClouds(); initBirds();
+spawnTrash(CATEGORIES[activeMode.cat]);
+updateHUD(); updateClean();
+loop();
+</script>
+</body>
+</html>
